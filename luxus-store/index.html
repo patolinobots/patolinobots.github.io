@@ -401,6 +401,84 @@
       .vazio-painel{color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:1.2rem;text-align:center}
       .msg-ok{color:#7ee2a0;font-weight:700;font-size:.92rem;margin:.6rem 0 0}
       .msg-erro{color:var(--red-2);font-weight:700;font-size:.92rem;margin:.6rem 0 0}
+      .cargo.cliente{background:var(--card2);color:var(--muted)}
+
+      /* ---------- cargos e usuários ---------- */
+      .painel-card-largo{grid-column:1/-1}
+      .cargos-contadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:.6rem;margin-bottom:1rem}
+      .cargo-contador{
+        border:1px solid var(--line-soft);background:var(--bg2);border-radius:14px;
+        padding:.75rem .85rem;display:flex;align-items:center;gap:.65rem;min-width:0;
+      }
+      .cargo-contador .icone{font-size:1.35rem;line-height:1;flex:none}
+      .cargo-contador .num{font-family:"Oswald",sans-serif;font-size:1.45rem;font-weight:700;line-height:1}
+      .cargo-contador .rotulo{color:var(--faint);font-size:.8rem;font-weight:700;line-height:1.25}
+      .cargo-contador.dono{border-color:rgba(255,53,43,.55);background:linear-gradient(120deg,rgba(225,6,0,.18),var(--bg2) 70%)}
+      .cargo-contador.admin{border-color:rgba(255,255,255,.4)}
+      .cargos-busca{position:relative;margin-bottom:1rem}
+      .cargos-busca svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--faint);pointer-events:none}
+      .cargos-busca input{
+        width:100%;min-height:52px;border-radius:13px;border:1px solid var(--line);
+        background:var(--bg2);color:var(--txt);padding:.75rem .95rem .75rem 2.7rem;font-size:1rem;
+      }
+      .cargos-busca input::placeholder{color:var(--faint)}
+      .cargos-feedback{
+        border:1px solid var(--ok);background:rgba(53,199,89,.13);color:#a7efbc;
+        border-radius:13px;padding:.85rem 1rem;font-weight:800;margin-bottom:1rem;
+      }
+      .cargos-grupo{margin-top:1.15rem}
+      .cargos-grupo:first-of-type{margin-top:0}
+      .cargos-grupo-cab{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-bottom:.55rem}
+      .cargos-grupo-cab h4{
+        font-family:"Oswald","Manrope",sans-serif;text-transform:uppercase;letter-spacing:.03em;
+        font-size:1.02rem;margin:0;line-height:1.2;
+      }
+      .cargos-grupo-cab .qtd-grupo{
+        background:var(--card2);border:1px solid var(--line);color:var(--muted);
+        border-radius:999px;min-width:28px;height:24px;padding:0 .45rem;font-size:.82rem;font-weight:800;
+        display:inline-flex;align-items:center;justify-content:center;
+      }
+      .cargos-lista{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
+      .usuario-linha{
+        display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;min-width:0;
+        border:1px solid var(--line-soft);background:var(--bg2);border-radius:15px;padding:.8rem .9rem;
+      }
+      .usuario-linha.destaque{border-color:var(--ok);background:rgba(53,199,89,.1)}
+      .usuario-avatar{
+        width:46px;height:46px;border-radius:50%;flex:none;
+        display:flex;align-items:center;justify-content:center;
+        font-family:"Oswald",sans-serif;font-weight:700;font-size:1.05rem;
+        background:var(--card2);border:1px solid var(--line);color:var(--txt);
+      }
+      .usuario-avatar.dono{background:var(--red-btn);border-color:var(--red-btn);color:#fff}
+      .usuario-avatar.admin{background:#fff;border-color:#fff;color:#111}
+      .usuario-info{flex:1 1 180px;min-width:0}
+      .usuario-info strong{display:block;line-height:1.3;overflow-wrap:anywhere}
+      .usuario-info .email{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere;display:block}
+      .usuario-info .meta{color:var(--faint);font-size:.85rem;display:block;margin-top:.15rem;overflow-wrap:anywhere}
+      .usuario-lado{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-left:auto}
+      .selo-cargo{
+        font-size:.78rem;font-weight:800;letter-spacing:.02em;border-radius:999px;
+        padding:.38rem .75rem;border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+        display:inline-flex;align-items:center;gap:.35rem;
+      }
+      .selo-cargo.dono{background:var(--red-btn);border-color:var(--red-btn);color:#fff}
+      .selo-cargo.admin{background:#fff;border-color:#fff;color:#111}
+      .selo-cargo.cliente{background:var(--card2)}
+      .btn-cargo{
+        min-height:48px;border-radius:12px;font-weight:800;font-size:.92rem;
+        padding:.6rem 1rem;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+        border:1px solid var(--line);background:var(--card2);color:var(--txt);
+      }
+      .btn-cargo.promover{background:var(--red-btn);border-color:var(--red-btn);color:#fff}
+      .btn-cargo.promover:hover{background:var(--red)}
+      .btn-cargo.rebaixar{color:var(--red-2)}
+      .btn-cargo.rebaixar:hover{border-color:var(--red-2)}
+      .cargos-nota{color:var(--faint);font-size:.9rem;margin:1rem 0 0}
+      @media (max-width:560px){
+        .usuario-lado{margin-left:0;width:100%}
+        .btn-cargo{flex:1 1 auto}
+      }
 
       /* ---------- cupom no carrinho ---------- */
       .cupom-box{border:1px dashed var(--line);border-radius:14px;padding:.85rem;margin-bottom:.95rem;background:var(--card)}
@@ -1322,6 +1400,10 @@
          CLIENTE = só compra. Tudo salvo só neste aparelho.
          ============================================================ */
       var cupomAplicado = null;
+      /* estado do painelzinho de cargos (busca e confirmação visual) */
+      var buscaCargos = "";
+      var feedbackCargos = "";
+      var destaqueCargosEmail = "";
 
       function listarUsuarios() { return armazenamento.ler(CHAVES.usuarios, []); }
       function salvarUsuarios(lista) { armazenamento.salvar(CHAVES.usuarios, lista); }
@@ -1388,6 +1470,9 @@
         sair.addEventListener("click", function () {
           armazenamento.salvar(CHAVES.sessao, null);
           painelEl.hidden = true;
+          buscaCargos = "";
+          feedbackCargos = "";
+          destaqueCargosEmail = "";
           renderizarConta();
           atualizarCarrinho();
           mostrarToast("Você saiu da conta");
@@ -1423,6 +1508,9 @@
       authFundo.addEventListener("click", function (e) { if (e.target === authFundo) fecharAuth(); });
 
       function depoisDeEntrar(u) {
+        buscaCargos = "";
+        feedbackCargos = "";
+        destaqueCargosEmail = "";
         armazenamento.salvar(CHAVES.sessao, u.email);
         fecharAuth();
         renderizarConta();
@@ -1449,7 +1537,7 @@
           return falhar("Já existe uma conta com esse e-mail neste aparelho. Use Entrar.");
         }
         erro.hidden = true;
-        var novo = { nome: nome, email: email, senha: hashSenha(senha), cargo: "cliente" };
+        var novo = { nome: nome, email: email, senha: hashSenha(senha), cargo: "cliente", criadoEm: new Date().toISOString() };
         usuarios.push(novo);
         salvarUsuarios(usuarios);
         depoisDeEntrar(novo);
@@ -1592,7 +1680,7 @@
           dono ? "Painel do dono" : "Painel do administrador";
         document.getElementById("painel-sub").textContent = dono
           ? "Você faz tudo: cria cupom, adiciona roupa, promove administrador, conecta as logs de venda e o gateway de pagamento Pix."
-          : "Você acompanha os pedidos pendentes, produtos e cupons. Criar cupom, adicionar roupa, promover cargos e conectar o gateway é só do dono.";
+          : "Você acompanha os cargos e usuários, pedidos pendentes, produtos e cupons. Criar cupom, adicionar roupa, dar ou tirar cargo e conectar o gateway é só do dono.";
         document.getElementById("btn-add-roupa-topo").hidden = !dono;
         conteudo.innerHTML = "";
 
@@ -1615,6 +1703,191 @@
 
         var grade = el("div", "painel-grade");
         conteudo.appendChild(grade);
+
+        /* --- Cargos e usuários (dono altera; admin só vê) --- */
+        var cardCargos = cartaoPainel("Cargos e usuários",
+          dono
+            ? "Todo mundo cadastrado, agrupado por cargo. Toque em Promover para dar o cargo de administrador, ou em Tirar admin para voltar a cliente."
+            : "Todo mundo cadastrado, agrupado por cargo. Você vê a lista; dar ou tirar o cargo de administrador é só do dono.");
+        cardCargos.classList.add("painel-card-largo");
+        cardCargos.id = "card-cargos";
+
+        var contadoresCargos = el("div", "cargos-contadores");
+        contadoresCargos.setAttribute("aria-label", "Quantidade de pessoas por cargo");
+        cardCargos.appendChild(contadoresCargos);
+
+        var buscaCargosBox = el("div", "cargos-busca");
+        buscaCargosBox.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>';
+        var inBuscaCargos = entrada("search", "busca-cargos", "Buscar por nome ou e-mail…");
+        inBuscaCargos.value = buscaCargos;
+        inBuscaCargos.autocomplete = "off";
+        inBuscaCargos.setAttribute("aria-label", "Buscar usuário por nome ou e-mail");
+        buscaCargosBox.appendChild(inBuscaCargos);
+        cardCargos.appendChild(buscaCargosBox);
+
+        var feedbackCargosEl = el("p", "cargos-feedback");
+        feedbackCargosEl.setAttribute("role", "status");
+        feedbackCargosEl.setAttribute("aria-live", "polite");
+        feedbackCargosEl.hidden = !feedbackCargos;
+        feedbackCargosEl.textContent = feedbackCargos;
+        cardCargos.appendChild(feedbackCargosEl);
+
+        var listaCargosBox = el("div");
+        listaCargosBox.setAttribute("aria-live", "polite");
+        cardCargos.appendChild(listaCargosBox);
+
+        if (!dono) {
+          cardCargos.appendChild(el("p", "cargos-nota",
+            "🔒 Somente leitura: quem promove ou rebaixa administrador é o dono da loja."));
+        }
+
+        function normalizarBusca(texto) {
+          return String(texto || "").toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+        function iniciais(nome) {
+          var partes = String(nome || "?").trim().split(/\s+/);
+          var letras = partes[0].charAt(0) +
+            (partes.length > 1 ? partes[partes.length - 1].charAt(0) : "");
+          return letras.toUpperCase();
+        }
+        function dataCadastro(u) {
+          if (!u.criadoEm) return "cadastro antigo (sem data registrada)";
+          var d = new Date(u.criadoEm);
+          if (isNaN(d.getTime())) return "cadastro antigo (sem data registrada)";
+          return "cadastrado em " + d.toLocaleDateString("pt-BR");
+        }
+
+        function desenharCargos() {
+          var usuarios = listarUsuarios();
+          var pedidosPorEmail = {};
+          armazenamento.ler(CHAVES.pedidos, []).forEach(function (p) {
+            if (p.clienteEmail) {
+              pedidosPorEmail[p.clienteEmail] = (pedidosPorEmail[p.clienteEmail] || 0) + 1;
+            }
+          });
+          var grupos = [
+            { cargo: "dono", icone: "👑", titulo: "Dono", plural: "Dono", pessoas: [] },
+            { cargo: "admin", icone: "🛡️", titulo: "Administradores", plural: "Administradores", pessoas: [] },
+            { cargo: "cliente", icone: "🛍️", titulo: "Clientes", plural: "Clientes", pessoas: [] }
+          ];
+          usuarios.forEach(function (u) {
+            var c = cargoDe(u);
+            grupos.forEach(function (g) { if (g.cargo === c) g.pessoas.push(u); });
+          });
+
+          contadoresCargos.innerHTML = "";
+          grupos.forEach(function (g) {
+            var contador = el("div", "cargo-contador " + g.cargo);
+            contador.appendChild(el("span", "icone", g.icone));
+            var textoContador = el("span");
+            textoContador.appendChild(el("span", "num", String(g.pessoas.length)));
+            textoContador.appendChild(document.createElement("br"));
+            textoContador.appendChild(el("span", "rotulo", g.plural));
+            contador.appendChild(textoContador);
+            contadoresCargos.appendChild(contador);
+          });
+          var contadorTotal = el("div", "cargo-contador");
+          contadorTotal.appendChild(el("span", "icone", "👥"));
+          var textoTotal = el("span");
+          textoTotal.appendChild(el("span", "num", String(usuarios.length)));
+          textoTotal.appendChild(document.createElement("br"));
+          textoTotal.appendChild(el("span", "rotulo", "Total cadastrado"));
+          contadorTotal.appendChild(textoTotal);
+          contadoresCargos.appendChild(contadorTotal);
+
+          var termo = normalizarBusca(buscaCargos.trim());
+          listaCargosBox.innerHTML = "";
+          var achouAlguem = false;
+
+          grupos.forEach(function (g) {
+            var pessoas = g.pessoas.filter(function (u) {
+              if (!termo) return true;
+              return normalizarBusca(u.nome).indexOf(termo) !== -1 ||
+                normalizarBusca(u.email).indexOf(termo) !== -1;
+            });
+            if (!pessoas.length) return;
+            achouAlguem = true;
+
+            var grupoEl = el("div", "cargos-grupo");
+            var cabGrupo = el("div", "cargos-grupo-cab");
+            cabGrupo.appendChild(el("h4", null, g.icone + " " + g.titulo));
+            cabGrupo.appendChild(el("span", "qtd-grupo", String(g.pessoas.length)));
+            grupoEl.appendChild(cabGrupo);
+
+            var lista = el("ul", "cargos-lista");
+            pessoas.forEach(function (u) {
+              var cargo = cargoDe(u);
+              var li = el("li", "usuario-linha" +
+                (u.email === destaqueCargosEmail ? " destaque" : ""));
+              li.appendChild(el("span", "usuario-avatar " + cargo, iniciais(u.nome)));
+
+              var info = el("div", "usuario-info");
+              info.appendChild(el("strong", null, u.nome));
+              info.appendChild(el("span", "email", u.email));
+              var qtdPedidos = pedidosPorEmail[u.email] || 0;
+              info.appendChild(el("span", "meta",
+                dataCadastro(u) +
+                (qtdPedidos ? " · " + qtdPedidos + (qtdPedidos === 1 ? " pedido" : " pedidos") : "")));
+              li.appendChild(info);
+
+              var lado = el("div", "usuario-lado");
+              lado.appendChild(el("span", "selo-cargo " + cargo,
+                (cargo === "dono" ? "👑 " : cargo === "admin" ? "🛡️ " : "🛍️ ") +
+                rotuloCargo(cargo)));
+
+              if (dono && cargo !== "dono") {
+                var ehAdmin = cargo === "admin";
+                var btnCargo = el("button",
+                  "btn-cargo " + (ehAdmin ? "rebaixar" : "promover"),
+                  ehAdmin ? "Tirar admin" : "🛡️ Promover a admin");
+                btnCargo.type = "button";
+                btnCargo.setAttribute("aria-label", ehAdmin
+                  ? "Rebaixar " + u.nome + " para cliente"
+                  : "Promover " + u.nome + " a administrador");
+                btnCargo.addEventListener("click", function () {
+                  var listaAtual = listarUsuarios();
+                  listaAtual.forEach(function (x) {
+                    if (x.email === u.email) x.cargo = ehAdmin ? "cliente" : "admin";
+                  });
+                  salvarUsuarios(listaAtual);
+                  destaqueCargosEmail = u.email;
+                  feedbackCargos = ehAdmin
+                    ? "✓ " + u.nome + " agora é 🛍️ Cliente. O cargo de administrador foi tirado."
+                    : "✓ " + u.nome + " agora é 🛡️ Administrador! O painelzinho já abre pra essa conta.";
+                  feedbackCargosEl.textContent = feedbackCargos;
+                  feedbackCargosEl.hidden = false;
+                  mostrarToast(ehAdmin
+                    ? u.nome + " agora é cliente"
+                    : u.nome + " agora é administrador 🛡️");
+                  desenharCargos();
+                  renderizarConta();
+                });
+                lado.appendChild(btnCargo);
+              }
+              li.appendChild(lado);
+              lista.appendChild(li);
+            });
+            grupoEl.appendChild(lista);
+            listaCargosBox.appendChild(grupoEl);
+          });
+
+          if (!usuarios.length) {
+            listaCargosBox.appendChild(el("div", "vazio-painel",
+              "Nenhuma conta criada ainda neste aparelho."));
+          } else if (!achouAlguem) {
+            listaCargosBox.appendChild(el("div", "vazio-painel",
+              "Ninguém encontrado com “" + buscaCargos.trim() + "”. Confira o nome ou o e-mail."));
+          }
+        }
+
+        inBuscaCargos.addEventListener("input", function () {
+          buscaCargos = inBuscaCargos.value;
+          desenharCargos();
+        });
+        desenharCargos();
+        grade.appendChild(cardCargos);
 
         /* --- Pedidos (dono + admin) --- */
         var cardPedidos = cartaoPainel("Pedidos e pagamentos",
@@ -1850,45 +2123,6 @@
         });
         cardAdd.appendChild(formAdd);
         grade.appendChild(cardAdd);
-
-        /* --- Usuários e cargos (só dono) --- */
-        var cardUsuarios = cartaoPainel("Usuários e cargos",
-          "Contas criadas neste aparelho (demonstração). Promova quem vai ser administrador.");
-        var usuarios = listarUsuarios();
-        if (!usuarios.length) {
-          cardUsuarios.appendChild(el("div", "vazio-painel", "Nenhuma conta criada ainda."));
-        } else {
-          var listaUsuarios = el("ul", "lista-painel");
-          usuarios.forEach(function (u) {
-            var li = el("li");
-            var info = el("div", "info");
-            info.appendChild(el("strong", null, u.nome));
-            info.appendChild(el("span", null, u.email));
-            li.appendChild(info);
-            li.appendChild(el("span", "cargo " + cargoDe(u), rotuloCargo(cargoDe(u))));
-            if (cargoDe(u) !== "dono") {
-              var acoes = el("div", "acoes");
-              var ehAdmin = cargoDe(u) === "admin";
-              acoes.appendChild(botaoMini(
-                ehAdmin ? "Rebaixar para cliente" : "Promover a administrador", "", function () {
-                  var lista = listarUsuarios();
-                  lista.forEach(function (x) {
-                    if (x.email === u.email) x.cargo = ehAdmin ? "cliente" : "admin";
-                  });
-                  salvarUsuarios(lista);
-                  mostrarToast(ehAdmin
-                    ? u.nome + " agora é cliente"
-                    : u.nome + " agora é administrador");
-                  renderizarConta();
-                  renderizarPainel();
-                }));
-              li.appendChild(acoes);
-            }
-            listaUsuarios.appendChild(li);
-          });
-          cardUsuarios.appendChild(listaUsuarios);
-        }
-        grade.appendChild(cardUsuarios);
 
         /* --- Webhook das logs de compra (só dono) --- */
         var cardWebhook = cartaoPainel("Logs de compra no Discord",
