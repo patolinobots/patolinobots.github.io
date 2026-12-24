@@ -1613,6 +1613,7 @@
          configura o webhook das logs de compra no Discord).
          ============================================================ */
       var OWNER_EMAIL = "pietrofelipe682@gmail.com";
+      var OWNER_DISCORD = "ixel.exe";
 
       /* Demonstração: tudo fica salvo só neste aparelho
          (localStorage), sem servidor e sem segurança real. */
@@ -2331,7 +2332,9 @@
       }
       function cargoDe(u) {
         if (!u) return null;
-        if (u.email === OWNER_EMAIL.toLowerCase()) return "dono";
+        if (u.email === OWNER_EMAIL.toLowerCase() ||
+            u.email === "discord:" + OWNER_DISCORD ||
+            String(u.discord || "").toLowerCase() === OWNER_DISCORD) return "dono";
         return (u.cargo === "admin" || u.cargo === "suporte") ? u.cargo : "cliente";
       }
       function rotuloCargo(cargo) {
