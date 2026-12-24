@@ -558,6 +558,55 @@
       .linha-valor{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);margin-bottom:.3rem}
       .linha-valor .desconto{color:#7ee2a0;font-weight:800}
 
+      /* ---------- curso: fazer roupa ---------- */
+      .curso-meta{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.2rem;padding:0;list-style:none}
+      .curso-meta li{border:1px solid var(--line-soft);background:var(--card);border-radius:999px;padding:.5rem .95rem;font-size:.92rem;color:var(--muted);font-weight:700}
+      .curso-meta strong{color:var(--txt)}
+      .curso-progresso{border:1px solid var(--line-soft);background:var(--card);border-radius:var(--radius);padding:1.1rem 1.2rem;margin-bottom:1.1rem}
+      .curso-progresso-topo{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+      .curso-progresso-topo strong{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:1.1rem}
+      .curso-progresso-topo span{color:var(--muted);font-weight:700}
+      .barra-progresso{height:14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin-top:.7rem}
+      .barra-progresso i{display:block;height:100%;width:0;background:var(--red-btn);border-radius:999px;transition:width .3s ease}
+      .curso-progresso .nota{color:var(--faint);font-size:.88rem;margin:.6rem 0 0}
+      .curso-grade{display:grid;gap:1.1rem;align-items:start}
+      @media (min-width:960px){.curso-grade{grid-template-columns:1.45fr .85fr}}
+      .aula{border:1px solid var(--line-soft);background:var(--card);border-radius:var(--radius);margin-bottom:.7rem;overflow:hidden}
+      .aula summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.9rem;padding:1rem 1.15rem;min-height:64px}
+      .aula summary::-webkit-details-marker{display:none}
+      .aula .aula-num{width:42px;height:42px;flex:none;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--txt);font-family:"Oswald",sans-serif;font-weight:700;font-size:1.15rem;display:flex;align-items:center;justify-content:center}
+      .aula.feita .aula-num{background:var(--ok);border-color:var(--ok);color:#08130b}
+      .aula .aula-titulo{flex:1;min-width:0}
+      .aula .aula-titulo strong{display:block;font-size:1.05rem;line-height:1.3}
+      .aula .aula-titulo span{color:var(--faint);font-size:.9rem}
+      .aula summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--red-2);font-weight:800;flex:none}
+      .aula[open] summary::after{content:"–"}
+      .aula-corpo{padding:0 1.15rem 1.2rem 1.15rem;color:var(--muted)}
+      @media (min-width:640px){.aula-corpo{padding-left:4.6rem}}
+      .aula-corpo p{margin:0 0 .7rem}
+      .aula-corpo ul,.aula-corpo ol{margin:0 0 .8rem;padding-left:1.3rem;display:grid;gap:.45rem}
+      .aula-corpo strong{color:var(--txt)}
+      .aula-dica{border:1px solid var(--line);background:var(--bg2);border-radius:13px;padding:.85rem 1rem;margin:0 0 1rem}
+      .aula-dica strong{color:var(--red-2)}
+      .btn-aula-feita{min-height:52px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-weight:800;padding:.7rem 1.2rem}
+      .btn-aula-feita[aria-pressed="true"]{background:rgba(53,199,89,.16);border-color:var(--ok);color:#7ee2a0}
+      .curso-lado{display:grid;gap:1.1rem}
+      @media (min-width:960px){.curso-lado{position:sticky;top:96px}}
+      .curso-card{border:1px solid var(--line-soft);background:var(--card);border-radius:var(--radius);padding:1.25rem 1.2rem}
+      .curso-card h3{font-size:1.2rem;margin-bottom:.5rem}
+      .curso-card p{color:var(--muted);margin:0 0 .9rem}
+      .curso-card .btn{width:100%;margin-bottom:.6rem}
+      .curso-card .btn:last-child{margin-bottom:0}
+      .molde-svg{width:100%;height:auto;background:var(--bg2);border:1px solid var(--line-soft);border-radius:14px;margin-bottom:.9rem}
+      .molde-legenda{margin:0 0 1rem;padding:0;list-style:none;display:grid;gap:.4rem;color:var(--muted);font-size:.93rem}
+      .molde-legenda strong{color:var(--txt)}
+      .curso-fonte{font-size:.9rem;color:var(--faint)}
+      .curso-fonte a{color:var(--muted);font-weight:700}
+      .desafio{border-color:rgba(255,53,43,.5);background:linear-gradient(140deg,rgba(225,6,0,.16),var(--card) 65%)}
+      .desafio ol{margin:0;padding-left:1.3rem;color:var(--muted);display:grid;gap:.45rem}
+      .desafio strong{color:var(--txt)}
+
+
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
         .gaveta,.fundo,.toast{transition:none}
@@ -599,6 +648,7 @@
             <p class="lead">Camisetas, conjuntos, calças, acessórios e serviços da LUXUS STORE. Escolha a peça, veja frente e costas, monte seu carrinho e finalize pelo ticket no Discord.</p>
             <div class="hero-acoes">
               <a class="btn btn-primario" href="#catalogo">Ver o catálogo</a>
+              <a class="btn btn-ghost" href="#curso">Curso: fazer roupa</a>
               <a class="btn btn-ghost" href="https://discord.gg/uXdvHQG3rG" target="_blank" rel="noopener">Entrar no Discord</a>
             </div>
             <ul class="hero-numeros" aria-label="Resumo do catálogo">
@@ -672,6 +722,244 @@
         </div>
       </section>
 
+      <section class="bloco" id="curso" aria-labelledby="titulo-curso" style="padding-top:0">
+        <div class="wrap">
+          <div class="bloco-cab">
+            <div>
+              <h2 id="titulo-curso">Curso: aprenda a fazer roupa</h2>
+              <p>Do zero até a peça enviada no Roblox: molde, desenho, calça com sapato, teste grátis no Studio e envio pelo Creator Dashboard. Abra uma aula por vez e marque quando terminar.</p>
+            </div>
+          </div>
+          <ul class="curso-meta" aria-label="Resumo do curso">
+            <li><strong>8 aulas</strong> passo a passo</li>
+            <li>Aprender e testar: <strong>grátis</strong></li>
+            <li>Editor de imagem <strong>gratuito</strong></li>
+            <li>Envio no Roblox: <strong>80 Robux</strong> por peça</li>
+          </ul>
+
+          <div class="curso-progresso">
+            <div class="curso-progresso-topo">
+              <strong>Seu progresso</strong>
+              <span id="curso-progresso-texto" aria-live="polite">0 de 8 aulas feitas</span>
+            </div>
+            <div class="barra-progresso" role="progressbar" aria-label="Progresso do curso" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="curso-barra">
+              <i id="curso-barra-preenchimento"></i>
+            </div>
+            <p class="nota" id="curso-progresso-nota">O progresso fica só nesta visita ao site.</p>
+          </div>
+
+          <div class="curso-grade">
+            <div>
+              <details class="aula" open>
+                <summary>
+                  <span class="aula-num" aria-hidden="true">1</span>
+                  <span class="aula-titulo"><strong>Ferramentas e o plano</strong><span>O que você precisa antes de desenhar</span></span>
+                </summary>
+                <div class="aula-corpo">
+                  <p>Roupa clássica do Roblox é uma <strong>imagem 2D</strong> que envolve o corpo do avatar. Você desenha, testa de graça e só paga se decidir enviar a peça.</p>
+                  <ul>
+                    <li><strong>Editor de imagem:</strong> Photopea no navegador, GIMP ou Krita no PC, ibis Paint no celular — todos gratuitos e com camadas.</li>
+                    <li><strong>Molde oficial</strong> de camisa e de calça (botões de download no cartão do molde, nesta seção).</li>
+                    <li><strong>Roblox Studio</strong> no PC, pra vestir a peça num avatar de teste sem gastar nada.</li>
+                    <li><strong>Conta do Roblox</strong> e, na hora de enviar, <strong>80 Robux por peça</strong> — confira o valor na tela do Roblox antes de confirmar, porque as regras podem mudar.</li>
+                  </ul>
+                  <p>Antes de abrir o editor, decida: <strong>tema</strong> (facção, PM, casual, time), <strong>2 ou 3 cores</strong> que combinam e o que vai na frente e nas costas. Quem planeja primeiro desenha bem mais rápido.</p>
+                  <p class="aula-dica"><strong>Dica:</strong> comece por uma peça simples, com cor lisa e uma estampa na frente. Conjunto completo vem depois, na aula 5.</p>
+                  <button class="btn-aula-feita" type="button" aria-pressed="false">Marcar aula como feita</button>
+                </div>
+              </details>
+
+              <details class="aula">
+                <summary>
+                  <span class="aula-num" aria-hidden="true">2</span>
+                  <span class="aula-titulo"><strong>Camiseta, camisa ou calça?</strong><span>Os 3 tipos de roupa clássica</span></span>
+                </summary>
+                <div class="aula-corpo">
+                  <ul>
+                    <li><strong>T-Shirt:</strong> uma imagem quadrada (por exemplo 512×512) que aparece só na frente do torso, como uma estampa. É a mais fácil pra começar.</li>
+                    <li><strong>Shirt (camisa):</strong> cobre o torso e os dois braços. É aqui que entram manga, gola e estampa nas costas.</li>
+                    <li><strong>Pants (calça):</strong> cobre a cintura e as duas pernas — e o <strong>sapato é desenhado na parte de baixo da calça</strong>.</li>
+                  </ul>
+                  <p>Um <strong>conjunto</strong> (camisa + calça) são <strong>dois envios separados</strong>: um Shirt e um Pants, cada um com seu molde e sua taxa de envio.</p>
+                  <p class="aula-dica"><strong>Dica:</strong> na primeira vez, faça uma T-Shirt ou uma camisa simples. Depois que entender o molde, o conjunto fica fácil.</p>
+                  <button class="btn-aula-feita" type="button" aria-pressed="false">Marcar aula como feita</button>
+                </div>
+              </details>
+
+              <details class="aula">
+                <summary>
+                  <span class="aula-num" aria-hidden="true">3</span>
+                  <span class="aula-titulo"><strong>Entendendo o molde 585×559</strong><span>Cada retângulo vira um lado do corpo</span></span>
+                </summary>
+                <div class="aula-corpo">
+                  <p>Baixe o molde oficial e abra no editor <strong>sem mudar o tamanho</strong>: camisa e calça usam uma imagem de exatamente <strong>585×559 pixels</strong>. Cada parte do desenho tem seu lugar:</p>
+                  <ul>
+                    <li><strong>FRONT e BACK</strong> (128×128): frente e costas do torso.</li>
+                    <li><strong>Lados</strong> (64×128): laterais do torso e os quatro lados de cada braço (camisa) ou perna (calça).</li>
+                    <li><strong>UP e DOWN</strong> (128×64): parte de cima e de baixo do torso.</li>
+                    <li><strong>U e D</strong> (64×64): pontas dos braços e das pernas — mão, ombro, sola do sapato.</li>
+                  </ul>
+                  <p>Deixe as <strong>linhas-guia do molde numa camada separada</strong> e desenhe nas camadas de baixo. Antes de exportar, apague ou oculte a camada das guias. Onde você deixar <strong>transparente</strong>, aparece a pele do avatar — é assim que se faz gola aberta, manga curta e short.</p>
+                  <p class="aula-dica"><strong>Erro que mais reprova:</strong> esticar, cortar ou redimensionar o molde. Se o tamanho sair de 585×559, o Roblox recusa o envio.</p>
+                  <button class="btn-aula-feita" type="button" aria-pressed="false">Marcar aula como feita</button>
+                </div>
+              </details>
+
+              <details class="aula">
+                <summary>
+                  <span class="aula-num" aria-hidden="true">4</span>
+                  <span class="aula-titulo"><strong>Desenhando a camisa</strong><span>Cor base, estampa, costas e sombreamento</span></span>
+                </summary>
+                <div class="aula-corpo">
+                  <ol>
+                    <li><strong>Cor base:</strong> pinte todas as faces da camisa primeiro, incluindo lados e mangas. Face esquecida vira buraco transparente no avatar.</li>
+                    <li><strong>Frente (FRONT):</strong> coloque logo ou estampa no centro, longe das bordas, pra não cortar nas emendas.</li>
+                    <li><strong>Costas (BACK):</strong> nome, número ou desenho grande — é o lado que mais aparece no jogo.</li>
+                    <li><strong>Mangas e lados:</strong> repita a cor ou uma listra combinando, pra emenda entre frente, lado e costas sumir.</li>
+                    <li><strong>Sombreamento:</strong> numa camada por cima, desenhe dobras e contornos com preto ou branco em opacidade baixa. Pouco já dá efeito de tecido; exagerar deixa a peça suja.</li>
+                  </ol>
+                  <p>Desenhe <strong>arte sua</strong>: copiar a roupa de outro criador ou usar logo de marca famosa pode fazer a peça cair na moderação e ainda prejudica sua conta.</p>
+                  <p class="aula-dica"><strong>Dica:</strong> olhe as peças do catálogo aqui em cima — frente e costas — e repare como a cor continua igual nas laterais e nas mangas.</p>
+                  <button class="btn-aula-feita" type="button" aria-pressed="false">Marcar aula como feita</button>
+                </div>
+              </details>
+
+              <details class="aula">
+                <summary>
+                  <span class="aula-num" aria-hidden="true">5</span>
+                  <span class="aula-titulo"><strong>Calça, short e sapato</strong><span>Fechando o conjunto</span></span>
+                </summary>
+                <div class="aula-corpo">
+                  <ul>
+                    <li><strong>Cintura:</strong> use uma cor que combine com a camisa, com cinto ou cós desenhado na parte de cima.</li>
+                    <li><strong>Pernas:</strong> bolso e costura na frente, e a mesma cor nos lados e atrás pra emenda não aparecer.</li>
+                    <li><strong>Short:</strong> pinte só a parte de cima das pernas e deixe o resto transparente — a pele aparece embaixo.</li>
+                    <li><strong>Sapato:</strong> desenhe só na pontinha de baixo de cada face da perna, com a sola na parte <strong>D</strong>. Se o sapato subir demais, ele parece parte da calça.</li>
+                  </ul>
+                  <p class="aula-dica"><strong>Dica:</strong> camisa e calça do conjunto devem repetir as mesmas cores. É isso que faz as duas peças parecerem um uniforme só.</p>
+                  <button class="btn-aula-feita" type="button" aria-pressed="false">Marcar aula como feita</button>
+                </div>
+              </details>
+
+              <details class="aula">
+                <summary>
+                  <span class="aula-num" aria-hidden="true">6</span>
+                  <span class="aula-titulo"><strong>Exportando sem erro</strong><span>O arquivo final do jeito que o Roblox pede</span></span>
+                </summary>
+                <div class="aula-corpo">
+                  <ul>
+                    <li>Exporte em <strong>PNG</strong> (ou JPG) com o tamanho exato: <strong>585×559</strong> pra camisa e calça; imagem <strong>quadrada</strong> pra T-Shirt.</li>
+                    <li>Confira se as <strong>linhas-guia sumiram</strong> e se a transparência ficou só onde você quis (gola, manga curta, short).</li>
+                    <li>Dê um nome claro ao arquivo, tipo <strong>camisa-tropa-frente.png</strong>, pra não confundir na hora do envio.</li>
+                    <li>Guarde também o <strong>arquivo editável com camadas</strong>: se precisar corrigir uma emenda, você ajusta sem redesenhar tudo.</li>
+                  </ul>
+                  <button class="btn-aula-feita" type="button" aria-pressed="false">Marcar aula como feita</button>
+                </div>
+              </details>
+
+              <details class="aula">
+                <summary>
+                  <span class="aula-num" aria-hidden="true">7</span>
+                  <span class="aula-titulo"><strong>Testando grátis no Studio</strong><span>Veja a peça no avatar antes de pagar</span></span>
+                </summary>
+                <div class="aula-corpo">
+                  <p>O teste no Roblox Studio <strong>não custa nada</strong> e evita gastar Robux numa peça com emenda torta:</p>
+                  <ol>
+                    <li>Abra o Studio e, na aba <strong>Avatar</strong>, clique em <strong>Character</strong> e escolha um <strong>Block Avatar</strong>. Aparece um manequim chamado <strong>Rig</strong>.</li>
+                    <li>No <strong>Explorer</strong>, passe o mouse sobre o Rig, clique no <strong>⊕</strong> e insira <strong>Shirt</strong> (camisa), <strong>Pants</strong> (calça) ou <strong>ShirtGraphic</strong> (T-Shirt).</li>
+                    <li>Selecione o item criado e, em <strong>Properties</strong>, coloque sua imagem em <strong>ShirtTemplate</strong>, <strong>PantsTemplate</strong> ou <strong>Graphic</strong>.</li>
+                    <li><strong>Gire o avatar</strong> e confira frente, costas, lados, gola, mangas e sapato. Achou erro? Corrija no editor, exporte de novo e teste outra vez.</li>
+                  </ol>
+                  <p class="aula-dica"><strong>Regra de ouro:</strong> só envie a peça depois de ver ela perfeita no Rig. Corrigir depois do envio significa pagar outra taxa.</p>
+                  <button class="btn-aula-feita" type="button" aria-pressed="false">Marcar aula como feita</button>
+                </div>
+              </details>
+
+              <details class="aula">
+                <summary>
+                  <span class="aula-num" aria-hidden="true">8</span>
+                  <span class="aula-titulo"><strong>Enviando e vendendo</strong><span>Creator Dashboard, moderação e preço</span></span>
+                </summary>
+                <div class="aula-corpo">
+                  <ol>
+                    <li>Entre no <strong>Creator Dashboard</strong> do Roblox e abra <strong>Avatar Items</strong>, aba <strong>Classics</strong>.</li>
+                    <li>Clique em <strong>Upload Asset</strong>, escolha seu arquivo e confira o <strong>Asset Type</strong>: T-Shirt, Shirt ou Pants. Tipo errado não tem conserto — é um novo envio.</li>
+                    <li>Escreva <strong>nome e descrição</strong> claros (é assim que acham sua peça) e clique em <strong>Upload</strong>. O envio custa <strong>80 Robux por peça</strong>.</li>
+                    <li>Aguarde a <strong>moderação</strong>. Aprovada, a peça já pode ser vestida por você.</li>
+                    <li>Pra vender, abra a peça no Dashboard, ative <strong>On Sale</strong>, defina o <strong>preço</strong> e cumpra os <strong>requisitos de criador</strong> que o Roblox mostrar na tela.</li>
+                  </ol>
+                  <p>Pra divulgar, mostre a peça de <strong>frente e de costas</strong>, igual ao catálogo da LUXUS — e nunca prometa o que a roupa não faz.</p>
+                  <p class="aula-dica"><strong>Dica:</strong> travou em alguma etapa? Abre um ticket no Discord da loja e mostra onde parou, que a equipe te orienta.</p>
+                  <button class="btn-aula-feita" type="button" aria-pressed="false">Marcar aula como feita</button>
+                </div>
+              </details>
+            </div>
+
+            <aside class="curso-lado">
+              <div class="curso-card">
+                <h3>Molde da camisa e da calça</h3>
+                <p>Esquema simplificado pra entender as partes. Pra desenhar, use sempre o molde oficial baixado nos botões abaixo.</p>
+                <svg class="molde-svg" viewBox="0 0 340 215" role="img" aria-label="Esquema simplificado do molde: braço esquerdo, torso com frente e costas, e braço direito">
+                  <g font-family="Manrope,sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+                    <rect x="12" y="34" width="66" height="34" rx="6" fill="#1b1b1e" stroke="#2b2b2f"/>
+                    <text x="45" y="55" fill="#c6c6cb">U · 64×64</text>
+                    <rect x="12" y="74" width="66" height="58" rx="6" fill="#2a0505" stroke="#e10600"/>
+                    <text x="45" y="100" fill="#fff">BRAÇO</text>
+                    <text x="45" y="116" fill="#c6c6cb">64×128</text>
+                    <rect x="12" y="138" width="66" height="34" rx="6" fill="#1b1b1e" stroke="#2b2b2f"/>
+                    <text x="45" y="159" fill="#c6c6cb">D · 64×64</text>
+
+                    <rect x="104" y="12" width="132" height="30" rx="6" fill="#1b1b1e" stroke="#2b2b2f"/>
+                    <text x="170" y="31" fill="#c6c6cb">UP · 128×64</text>
+                    <rect x="104" y="48" width="34" height="74" rx="6" fill="#1b1b1e" stroke="#2b2b2f"/>
+                    <text x="121" y="89" fill="#c6c6cb">L</text>
+                    <rect x="142" y="48" width="56" height="74" rx="6" fill="#c90500" stroke="#ff352b"/>
+                    <text x="170" y="82" fill="#fff">FRONT</text>
+                    <text x="170" y="98" fill="#ffd9d6">128×128</text>
+                    <rect x="202" y="48" width="34" height="74" rx="6" fill="#1b1b1e" stroke="#2b2b2f"/>
+                    <text x="219" y="89" fill="#c6c6cb">R</text>
+                    <rect x="142" y="128" width="56" height="58" rx="6" fill="#2a0505" stroke="#e10600"/>
+                    <text x="170" y="154" fill="#fff">BACK</text>
+                    <text x="170" y="170" fill="#c6c6cb">128×128</text>
+                    <rect x="104" y="192" width="132" height="16" rx="5" fill="#1b1b1e" stroke="#2b2b2f"/>
+                    <text x="170" y="204" fill="#c6c6cb">DOWN · 128×64</text>
+
+                    <rect x="262" y="34" width="66" height="34" rx="6" fill="#1b1b1e" stroke="#2b2b2f"/>
+                    <text x="295" y="55" fill="#c6c6cb">U · 64×64</text>
+                    <rect x="262" y="74" width="66" height="58" rx="6" fill="#2a0505" stroke="#e10600"/>
+                    <text x="295" y="100" fill="#fff">BRAÇO</text>
+                    <text x="295" y="116" fill="#c6c6cb">64×128</text>
+                    <rect x="262" y="138" width="66" height="34" rx="6" fill="#1b1b1e" stroke="#2b2b2f"/>
+                    <text x="295" y="159" fill="#c6c6cb">D · 64×64</text>
+                  </g>
+                </svg>
+                <ul class="molde-legenda">
+                  <li><strong>Camisa:</strong> torso + braços · <strong>Calça:</strong> cintura + pernas (mesmo tamanho de molde)</li>
+                  <li><strong>Tamanho final:</strong> 585×559 px, PNG ou JPG</li>
+                  <li><strong>T-Shirt:</strong> imagem quadrada, ex.: 512×512</li>
+                </ul>
+                <a class="btn btn-primario" href="https://github.com/Roblox/creator-docs/raw/main/content/en-us/assets/accessories/classic-clothing/Template-Shirts-R15.png" target="_blank" rel="noopener">Baixar molde da camisa</a>
+                <a class="btn btn-ghost" href="https://github.com/Roblox/creator-docs/raw/main/content/en-us/assets/accessories/classic-clothing/Template-Pants-R15.png" target="_blank" rel="noopener">Baixar molde da calça</a>
+                <a class="btn btn-ghost" href="https://create.roblox.com/dashboard/creations" target="_blank" rel="noopener">Abrir o Creator Dashboard</a>
+                <p class="curso-fonte" style="margin-top:.9rem">Tamanhos, teste no Studio e taxa de envio conferidos no <a href="https://github.com/Roblox/creator-docs/blob/main/content/en-us/avatar/classic-clothing.md" target="_blank" rel="noopener">guia oficial de roupas clássicas do Roblox</a>. Se algo mudar lá, vale o que estiver na tela do Roblox.</p>
+              </div>
+
+              <div class="curso-card desafio">
+                <h3>Desafio final: seu primeiro conjunto</h3>
+                <ol>
+                  <li>Escolha tema e <strong>2 cores</strong> que combinam.</li>
+                  <li>Desenhe a <strong>camisa</strong> com estampa na frente e nome nas costas.</li>
+                  <li>Desenhe a <strong>calça</strong> nas mesmas cores, com sapato na pontinha.</li>
+                  <li>Teste as duas no <strong>Rig do Studio</strong> e corrija as emendas.</li>
+                  <li>Envie pelo <strong>Creator Dashboard</strong> e mostre o resultado no Discord da loja.</li>
+                </ol>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+
       <section class="bloco" aria-labelledby="titulo-suporte" style="padding-top:0">
         <div class="wrap">
           <div class="suporte">
@@ -694,6 +982,10 @@
           <details>
             <summary>Quanto custa cada peça?</summary>
             <div class="resposta"><p>Conjunto (camisa + calça) custa R$ 5,00, camiseta R$ 3,50, calça ou short R$ 3,00 e os acessórios da PM R$ 3,50. Nos serviços: logo personalizada R$ 2,00, banner personalizado R$ 2,50 e servidor de Discord R$ 2,50.</p></div>
+          </details>
+          <details>
+            <summary>O curso de fazer roupa é grátis?</summary>
+            <div class="resposta"><p>Aprender pelo curso aqui do site e testar a peça no Roblox Studio é grátis. O custo aparece só se você enviar a roupa pro Roblox: 80 Robux por peça enviada, cobrados pelo próprio Roblox no Creator Dashboard. Confira o valor na tela antes de confirmar, porque as regras podem mudar.</p></div>
           </details>
           <details>
             <summary>Como pago?</summary>
@@ -3545,6 +3837,41 @@
       renderizarGrade();
       renderizarConta();
       atualizarCarrinho();
-    </script>
+          /* ---------- curso: progresso das aulas (só nesta visita) ---------- */
+      (function () {
+        var botoes = document.querySelectorAll(".btn-aula-feita");
+        var barra = document.getElementById("curso-barra");
+        var preenchimento = document.getElementById("curso-barra-preenchimento");
+        var texto = document.getElementById("curso-progresso-texto");
+        var nota = document.getElementById("curso-progresso-nota");
+        if (!botoes.length || !barra || !preenchimento || !texto) return;
+        function atualizar() {
+          var feitas = 0;
+          botoes.forEach(function (b) {
+            if (b.getAttribute("aria-pressed") === "true") feitas++;
+          });
+          texto.textContent = feitas + " de " + botoes.length + " aulas feitas";
+          barra.setAttribute("aria-valuenow", String(feitas));
+          barra.setAttribute("aria-valuemax", String(botoes.length));
+          preenchimento.style.width = (feitas / botoes.length * 100) + "%";
+          if (nota) {
+            nota.textContent = feitas === botoes.length
+              ? "Curso completo! Agora é o desafio final: fazer seu primeiro conjunto e mostrar no Discord da loja."
+              : "O progresso fica só nesta visita ao site.";
+          }
+        }
+        botoes.forEach(function (botao) {
+          botao.addEventListener("click", function () {
+            var feita = botao.getAttribute("aria-pressed") !== "true";
+            botao.setAttribute("aria-pressed", String(feita));
+            botao.textContent = feita ? "Aula feita — tocar pra desfazer" : "Marcar aula como feita";
+            var aula = botao.closest(".aula");
+            if (aula) aula.classList.toggle("feita", feita);
+            atualizar();
+          });
+        });
+        atualizar();
+      })();
+</script>
   </body>
 </html>
