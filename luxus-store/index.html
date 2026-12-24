@@ -272,10 +272,31 @@
         display:inline-block;background:var(--red-btn);color:#fff;font-weight:800;font-size:.78rem;
         letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.3rem .7rem;margin-bottom:.7rem;
       }
-      .sucesso{text-align:center;padding:1.6rem .4rem}
+      .aviso-pagamento{
+        border:1px solid #8a6d1f;background:rgba(245,197,66,.1);color:#ffe9a8;
+        border-radius:14px;padding:.95rem 1.05rem;font-weight:700;margin-bottom:1.1rem;line-height:1.5;
+      }
+      .status-pedido{
+        display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;
+        border:1px solid #8a6d1f;background:rgba(245,197,66,.14);color:#ffd75e;
+        font-size:.8rem;font-weight:800;letter-spacing:.02em;padding:.32rem .75rem;white-space:nowrap;
+      }
+      .copia-cola{display:flex;gap:.5rem;margin-top:.8rem}
+      .copia-cola input{
+        flex:1;min-width:0;min-height:48px;border-radius:11px;border:1px solid var(--line);
+        background:var(--bg2);color:var(--muted);padding:.6rem .85rem;font-size:.92rem;
+      }
+      .copia-cola button{
+        min-height:48px;border:0;border-radius:11px;background:#fff;color:#111;
+        font-weight:800;padding:.6rem 1rem;flex:none;
+      }
+      .gateway-passos{margin:0 0 1rem;padding-left:1.35rem;color:var(--muted);display:grid;gap:.55rem}
+      .gateway-passos strong{color:var(--txt)}
+      .campo input[disabled]{opacity:.75;cursor:not-allowed}
+      .sucesso{text-align:center;padding:1.2rem .4rem}
       .sucesso .check{
-        width:76px;height:76px;border-radius:50%;background:rgba(53,199,89,.16);border:2px solid var(--ok);
-        color:var(--ok);font-size:2.1rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;
+        width:76px;height:76px;border-radius:50%;background:rgba(245,197,66,.14);border:2px solid #f5c542;
+        color:#ffd75e;font-size:2.1rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;
       }
       .sucesso h3{font-size:1.5rem;margin-bottom:.6rem}
       .sucesso p{color:var(--muted)}
@@ -344,7 +365,7 @@
       .painel-cab h2{font-size:clamp(1.7rem,5vw,2.3rem)}
       .painel-cab p{color:var(--muted);margin:.35rem 0 0;max-width:38rem}
       .painel-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1.1rem}
-      @media (min-width:760px){.painel-stats{grid-template-columns:repeat(4,1fr)}}
+      @media (min-width:760px){.painel-stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
       .stat{border:1px solid var(--line-soft);background:var(--card);border-radius:16px;padding:1rem}
       .stat .valor-stat{font-family:"Oswald",sans-serif;font-size:1.7rem;font-weight:700;line-height:1.1}
       .stat .rotulo-stat{color:var(--faint);font-size:.87rem;font-weight:700;margin-top:.2rem}
@@ -499,12 +520,12 @@
             <li>
               <span class="num" aria-hidden="true">2</span>
               <h3>Pague no Pix</h3>
-              <p>Abra um ticket no Discord da LUXUS STORE, mostre seu carrinho e pague no Pix com a equipe.</p>
+              <p>Finalize o pedido e pague o Pix gerado pelo gateway. O pedido fica como ⏳ Aguardando pagamento até o Pix cair de verdade.</p>
             </li>
             <li>
               <span class="num" aria-hidden="true">3</span>
               <h3>Receba a peça</h3>
-              <p>A entrega é feita conforme o combinado no seu ticket, direto com o suporte da loja.</p>
+              <p>A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado.</p>
             </li>
           </ol>
         </div>
@@ -535,11 +556,11 @@
           </details>
           <details>
             <summary>Como pago?</summary>
-            <div class="resposta"><p>O pagamento é feito no Pix, combinado dentro do seu ticket no Discord. Nunca pague para chaves ou pessoas fora do atendimento oficial da loja.</p></div>
+            <div class="resposta"><p>Ao finalizar, o pedido nasce como ⏳ Aguardando pagamento e você paga o Pix gerado pelo gateway de pagamento. Nunca pague para chaves ou pessoas fora do atendimento oficial da loja. Nesta demonstração, o QR e o copia-e-cola são fictícios e nenhum pagamento é feito.</p></div>
           </details>
           <details>
             <summary>Como recebo a roupa?</summary>
-            <div class="resposta"><p>A entrega é feita conforme o combinado no ticket, depois da confirmação do pagamento. Se algo sair diferente do combinado, fale com o suporte no mesmo ticket.</p></div>
+            <div class="resposta"><p>A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado. Depois da confirmação, a entrega é feita conforme o combinado no ticket.</p></div>
           </details>
           <details>
             <summary>Posso trocar ou pedir reembolso?</summary>
@@ -626,7 +647,7 @@
           <span class="rotulo">Total</span>
           <span class="total" id="total-carrinho">R$ 0,00</span>
         </div>
-        <p class="pe-nota" id="nota-checkout">Pagamento no Pix combinado no ticket do Discord.</p>
+        <p class="pe-nota" id="nota-checkout">Ao finalizar, o pedido fica ⏳ Aguardando pagamento até o gateway confirmar o Pix.</p>
         <button class="btn btn-primario btn-largo" id="ir-checkout" type="button" disabled>Finalizar pedido</button>
       </div>
 
@@ -658,25 +679,33 @@
             <p class="ajuda" id="ajuda-discord">É por ele que a equipe te encontra no ticket.</p>
             <p class="erro" id="erro-discord" hidden>Informe seu usuário do Discord para continuar.</p>
           </div>
-          <div class="pix-demo">
-            <span class="selo-demo">Demonstração</span>
-            <div class="qr" aria-hidden="true">QR Code Pix<br />de demonstração</div>
-            <p><strong>Nenhum pagamento é feito aqui.</strong></p>
-            <p>Nesta demonstração não há chave Pix real. Na loja oficial, o Pix é combinado dentro do ticket no Discord.</p>
-          </div>
-          <button class="btn btn-primario btn-largo" type="submit">Confirmar pedido (demonstração)</button>
+          <p class="aviso-pagamento">Ao finalizar, seu pedido nasce como <strong>⏳ Aguardando pagamento</strong> e a tela do Pix aparece. A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado.</p>
+          <button class="btn btn-primario btn-largo" type="submit">Finalizar e gerar o Pix</button>
           <button class="btn btn-ghost btn-largo" id="voltar-carrinho" type="button" style="margin-top:.6rem">Voltar ao carrinho</button>
         </form>
       </div>
 
       <div class="gaveta-corpo" id="vista-sucesso" hidden>
         <div class="sucesso">
-          <div class="check" aria-hidden="true">✓</div>
-          <h3>Pedido registrado</h3>
-          <p>Este é um pedido de demonstração — nada foi cobrado.</p>
-          <span class="codigo" id="codigo-pedido">LX-0000</span>
+          <div class="check" aria-hidden="true">⏳</div>
+          <h3>Aguardando pagamento</h3>
+          <p><span class="status-pedido">⏳ Aguardando pagamento</span></p>
+          <p>Pedido <span class="codigo" id="codigo-pedido">LX-0000</span></p>
+          <p>Total a pagar no Pix: <strong id="total-pix">R$ 0,00</strong></p>
+          <div class="pix-demo">
+            <span class="selo-demo">Demonstração — não pague</span>
+            <div class="qr" aria-hidden="true">QR Code Pix<br />de demonstração</div>
+            <p><strong>Este QR é só de demonstração.</strong></p>
+            <p>Não há chave Pix real aqui e nenhum pagamento é feito nesta tela. Na loja conectada, o QR e o copia-e-cola reais são gerados pelo gateway de pagamento (Mercado Pago) através do bot.</p>
+            <label class="sr-only" for="pix-copia-cola">Pix copia-e-cola de demonstração</label>
+            <div class="copia-cola">
+              <input id="pix-copia-cola" type="text" readonly value="PIX-DEMONSTRACAO-NAO-PAGAR" />
+              <button id="copiar-pix" type="button">Copiar</button>
+            </div>
+          </div>
+          <p class="aviso-pagamento">A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado.</p>
           <p id="sucesso-webhook"></p>
-          <p>Para fechar de verdade, abra um ticket no Discord da LUXUS STORE e mostre as peças do seu carrinho para a equipe combinar o Pix e a entrega.</p>
+          <p>Seu pedido ficou registrado como pendente. Quando o gateway confirmar o Pix de verdade, o bot libera a entrega e registra nas logs de venda do Discord. Dúvida? Abra um ticket no Discord da loja.</p>
           <a class="btn btn-primario btn-largo" href="https://discord.gg/uXdvHQG3rG" target="_blank" rel="noopener">Abrir o Discord da loja</a>
           <button class="btn btn-ghost btn-largo" id="continuar-comprando" type="button" style="margin-top:.6rem">Continuar vendo o catálogo</button>
         </div>
@@ -972,7 +1001,7 @@
         preco.appendChild(el("span", "valor", formatarPreco(p.preco)));
         preco.appendChild(el("span", "nota",
           (p.categoria === "Serviços" || p.categoria === "Banners" || p.categoria === "Logos")
-            ? "Feito sob encomenda pelo ticket" : "Pagamento no Pix pelo ticket"));
+            ? "Feito sob encomenda pelo ticket" : "Pix com confirmação do gateway"));
         corpo.appendChild(preco);
 
         var btnAdd = el("button", "btn-add");
@@ -1069,8 +1098,8 @@
             "− " + formatarPreco(descontoCarrinho());
         }
         document.getElementById("nota-checkout").textContent = usuarioAtual()
-          ? "Pagamento no Pix combinado no ticket do Discord."
-          : "Entre na sua conta para finalizar a compra. Pagamento no Pix pelo ticket do Discord.";
+          ? "Ao finalizar, o pedido fica ⏳ Aguardando pagamento até o gateway confirmar o Pix. Sem pagar, nada é liberado."
+          : "Entre na sua conta para finalizar a compra. O pedido só é liberado depois que o gateway confirmar o Pix.";
         irCheckoutBtn.disabled = n === 0;
 
         itensEl.innerHTML = "";
@@ -1141,7 +1170,7 @@
         vistaSucesso.hidden = nome !== "sucesso";
         tituloGaveta.textContent =
           nome === "checkout" ? "Finalizar pedido" :
-          nome === "sucesso" ? "Pedido registrado" : "Seu carrinho";
+          nome === "sucesso" ? "⏳ Aguardando pagamento" : "Seu carrinho";
       }
       function abrirGaveta() {
         ultimoFoco = document.activeElement;
@@ -1209,6 +1238,17 @@
         mostrarVista("carrinho");
       });
       document.getElementById("continuar-comprando").addEventListener("click", fecharGaveta);
+      document.getElementById("copiar-pix").addEventListener("click", function () {
+        var campo = document.getElementById("pix-copia-cola");
+        campo.select();
+        function avisar() { mostrarToast("Código de demonstração copiado — não é um Pix real"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(campo.value).then(avisar, avisar);
+        } else {
+          try { document.execCommand("copy"); } catch (e) {}
+          avisar();
+        }
+      });
 
       document.getElementById("form-checkout").addEventListener("submit", function (e) {
         e.preventDefault();
@@ -1235,6 +1275,9 @@
           subtotal: subtotalCarrinho(),
           desconto: descontoCarrinho(),
           total: totalCarrinho(),
+          /* nasce pendente: só o gateway (via bot) confirma o Pix.
+             Este site nunca marca pedido como pago/liberado. */
+          status: "aguardando_pagamento",
           webhook: "pendente"
         };
         var pedidos = armazenamento.ler(CHAVES.pedidos, []);
@@ -1242,20 +1285,24 @@
         armazenamento.salvar(CHAVES.pedidos, pedidos);
 
         document.getElementById("codigo-pedido").textContent = codigo;
+        document.getElementById("total-pix").textContent = formatarPreco(pedido.total);
+        document.getElementById("pix-copia-cola").value =
+          "PIX-DEMONSTRACAO-NAO-PAGAR-" + codigo + "-" +
+          pedido.total.toFixed(2).replace(".", ",");
         var notaWebhook = document.getElementById("sucesso-webhook");
         var urlWebhook = armazenamento.ler(CHAVES.webhook, "");
         if (!urlWebhook) {
           pedido.webhook = "nao-configurado";
           armazenamento.salvar(CHAVES.pedidos, pedidos);
-          notaWebhook.textContent = "Compra registrada neste aparelho. O dono ainda não configurou o webhook das logs de compra no Discord.";
+          notaWebhook.textContent = "Pedido pendente registrado neste aparelho. O dono ainda não configurou o webhook das logs de venda no Discord.";
         } else {
-          notaWebhook.textContent = "Enviando a compra para as logs do servidor no Discord…";
+          notaWebhook.textContent = "Enviando o pedido pendente para as logs de venda do servidor no Discord…";
           enviarParaDiscord(urlWebhook, pedido).then(function (ok) {
             pedido.webhook = ok ? "enviado" : "falhou";
             armazenamento.salvar(CHAVES.pedidos, pedidos);
             notaWebhook.textContent = ok
-              ? "Compra enviada para as logs de compra do servidor no Discord. ✓"
-              : "A compra ficou registrada aqui, mas o envio para as logs do Discord falhou. Avise a equipe no ticket.";
+              ? "Pedido ⏳ aguardando pagamento enviado para as logs de venda do servidor no Discord. ✓"
+              : "O pedido ficou registrado aqui como pendente, mas o envio para as logs do Discord falhou. Avise a equipe no ticket.";
             renderizarPainel();
           });
         }
@@ -1464,9 +1511,11 @@
       /* ---------- webhook: compra cai nas logs do Discord ---------- */
       function enviarParaDiscord(url, pedido) {
         var embed = pedido ? {
-          title: "🛍️ Nova compra — LUXUS STORE",
-          color: 14748672,
+          title: "⏳ Novo pedido aguardando pagamento — LUXUS STORE",
+          description: "A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado.",
+          color: 16105738,
           fields: [
+            { name: "Status", value: "⏳ Aguardando pagamento", inline: true },
             { name: "Cliente", value: (pedido.clienteNome || "—") + "\n" + (pedido.clienteEmail || "—"), inline: true },
             { name: "Discord", value: pedido.discord || "—", inline: true },
             { name: "Pedido", value: pedido.codigo, inline: true },
@@ -1478,7 +1527,7 @@
             { name: "Desconto", value: pedido.desconto > 0 ? "− " + formatarPreco(pedido.desconto) : "—", inline: true },
             { name: "Total", value: "**" + formatarPreco(pedido.total) + "**", inline: true }
           ],
-          footer: { text: "LUXUS STORE • compra pelo site (demonstração)" },
+          footer: { text: "LUXUS STORE • pedido pelo site aguardando Pix (demonstração)" },
           timestamp: pedido.data
         } : {
           title: "🔗 Teste de conexão — LUXUS STORE",
@@ -1542,8 +1591,8 @@
         document.getElementById("titulo-painel").textContent =
           dono ? "Painel do dono" : "Painel do administrador";
         document.getElementById("painel-sub").textContent = dono
-          ? "Você faz tudo: cria cupom, adiciona roupa, promove administrador e conecta as logs de compra no Discord."
-          : "Você acompanha pedidos, produtos e cupons. Criar cupom, adicionar roupa e promover cargos é só do dono.";
+          ? "Você faz tudo: cria cupom, adiciona roupa, promove administrador, conecta as logs de venda e o gateway de pagamento Pix."
+          : "Você acompanha os pedidos pendentes, produtos e cupons. Criar cupom, adicionar roupa, promover cargos e conectar o gateway é só do dono.";
         document.getElementById("btn-add-roupa-topo").hidden = !dono;
         conteudo.innerHTML = "";
 
@@ -1551,8 +1600,9 @@
         var cupons = listarCupons();
         var stats = el("div", "painel-stats");
         [
+          [String(pedidos.filter(function (p) { return p.status !== "pago"; }).length), "⏳ Aguardando pagamento"],
           [String(pedidos.length), "Pedidos registrados"],
-          [formatarPreco(pedidos.reduce(function (s, p) { return s + (p.total || 0); }, 0)), "Total em pedidos"],
+          [formatarPreco(pedidos.reduce(function (s, p) { return s + (p.total || 0); }, 0)), "Total em pedidos pendentes"],
           [String(PRODUTOS.length), "Produtos no catálogo"],
           [String(cupons.filter(function (c) { return c.ativo && !cupomExpirado(c); }).length), "Cupons ativos"]
         ].forEach(function (par) {
@@ -1567,10 +1617,10 @@
         conteudo.appendChild(grade);
 
         /* --- Pedidos (dono + admin) --- */
-        var cardPedidos = cartaoPainel("Pedidos e compras",
-          "Compras finalizadas no site, registradas neste aparelho.");
+        var cardPedidos = cartaoPainel("Pedidos e pagamentos",
+          "Todo pedido nasce ⏳ Aguardando pagamento. Ele só vira pago quando o gateway confirmar o Pix através do bot — este site nunca libera nada sozinho.");
         if (!pedidos.length) {
-          cardPedidos.appendChild(el("div", "vazio-painel", "Nenhuma compra registrada ainda."));
+          cardPedidos.appendChild(el("div", "vazio-painel", "Nenhum pedido registrado ainda."));
         } else {
           var listaPedidos = el("ul", "lista-painel");
           pedidos.forEach(function (p) {
@@ -1586,6 +1636,8 @@
                 : p.webhook === "falhou" ? "falhou"
                 : p.webhook === "nao-configurado" ? "webhook não configurado" : "pendente")));
             li.appendChild(info);
+            li.appendChild(el("span", "status-pedido",
+              p.status === "pago" ? "✅ Pago (confirmado pelo gateway)" : "⏳ Aguardando pagamento"));
             listaPedidos.appendChild(li);
           });
           cardPedidos.appendChild(listaPedidos);
@@ -1887,6 +1939,41 @@
         cardWebhook.appendChild(acoesWebhook);
         cardWebhook.appendChild(msgWebhook);
         grade.appendChild(cardWebhook);
+
+        /* --- Gateway de pagamento Pix (só dono) ---
+           A chave de API NUNCA fica neste site público: ela vai no
+           bot/cofre. É o bot que gera o Pix real, recebe a
+           confirmação do gateway e só então libera o pedido. */
+        var cardGateway = cartaoPainel("Pagamento Pix — conectar o gateway",
+          "É o gateway (Mercado Pago) que confirma se o Pix chegou de verdade. O bot se conecta na conta do dono pelo gateway — nunca direto no banco.");
+        var passosGateway = el("ol", "gateway-passos");
+        [
+          ["1. O dono cria a conta no Mercado Pago", " (grátis; só paga a taxinha por venda)."],
+          ["2. A chave de API (Access Token) vai no bot/cofre", " — nunca neste site público, nunca no chat. Quem tiver a chave mexe no dinheiro da loja."],
+          ["3. O bot gera o Pix real", " de cada pedido e fica esperando o aviso do gateway."],
+          ["4. O gateway confirma o pagamento", " → o bot libera a entrega, marca o pedido como pago e registra nas logs de venda."],
+          ["Sem confirmação, nada é liberado:", " o pedido fica ⏳ Aguardando pagamento aqui no painel."]
+        ].forEach(function (par) {
+          var li = el("li");
+          li.appendChild(el("strong", null, par[0]));
+          li.appendChild(document.createTextNode(par[1]));
+          passosGateway.appendChild(li);
+        });
+        cardGateway.appendChild(passosGateway);
+        var inChaveGateway = entrada("password", "campo-chave-gateway",
+          "Não cole a chave aqui — ela vai no bot/cofre");
+        inChaveGateway.disabled = true;
+        inChaveGateway.autocomplete = "off";
+        inChaveGateway.setAttribute("aria-describedby", "ajuda-chave-gateway");
+        var campoChave = campoPainel("Chave de API do Mercado Pago (Access Token)", inChaveGateway);
+        var ajudaChave = el("p", "ajuda",
+          "Campo bloqueado de propósito: a chave nunca é digitada nem salva no site público. Ela é colocada direto no bot, guardada no cofre.");
+        ajudaChave.id = "ajuda-chave-gateway";
+        campoChave.appendChild(ajudaChave);
+        cardGateway.appendChild(campoChave);
+        cardGateway.appendChild(el("p", "msg-erro",
+          "Status: ⏳ aguardando conexão do gateway pelo bot. Enquanto isso, o Pix da tela de pagamento é só demonstração e nenhum pedido é liberado."));
+        grade.appendChild(cardGateway);
       }
       document.getElementById("btn-add-roupa-topo").addEventListener("click", function () {
         var card = document.getElementById("card-add-roupa");
