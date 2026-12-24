@@ -773,6 +773,7 @@
 
       /* ---------- chat de suporte ---------- */
       .suporte-layout{display:grid;gap:1rem;align-items:start}
+      .suporte-layout>*{min-width:0}
       @media (min-width:760px){
         .lateral.larga .suporte-layout{grid-template-columns:290px 1fr}
         .tickets-lista{position:sticky;top:0}
@@ -810,6 +811,49 @@
       .avaliar-box{border:1px solid rgba(255,53,43,.5);background:linear-gradient(140deg,rgba(225,6,0,.15),var(--card) 65%);border-radius:var(--radius);padding:1.2rem 1.15rem;margin-top:1rem}
       .avaliar-box h3{font-size:1.25rem;margin-bottom:.35rem}
       .avaliar-box p{color:var(--muted);margin:0 0 .6rem}
+
+      /* ---------- suporte no celular: menu pequeno ----------
+         Em vez da gaveta de tela cheia, o suporte vira um cartão
+         compacto ancorado embaixo (bottom-sheet): altura limitada,
+         rolagem interna, lista de atendimentos empilhada em cima
+         e a conversa embaixo. Vale pro cliente e pra equipe. */
+      @media (max-width:759px){
+        .lateral.menu-pequeno,.lateral.larga.menu-pequeno{
+          top:auto;left:.6rem;right:.6rem;width:auto;height:auto;
+          bottom:calc(.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+          max-height:min(78dvh,660px);
+          border:1px solid var(--line);border-radius:22px;overflow:hidden;
+          transform:translateY(calc(100% + 1.2rem));
+        }
+        .lateral.menu-pequeno.aberta{transform:none}
+        .lateral.menu-pequeno::before{
+          content:"";position:absolute;top:.45rem;left:50%;z-index:1;
+          transform:translateX(-50%);width:44px;height:5px;
+          border-radius:999px;background:var(--line);
+        }
+        .lateral.menu-pequeno .lateral-cab{padding:1.1rem 1rem .65rem}
+        .lateral.menu-pequeno .lateral-cab h2{font-size:1.18rem}
+        .lateral.menu-pequeno .lateral-cab .sub-lateral{font-size:.86rem}
+        .lateral.menu-pequeno .lateral-corpo{
+          min-height:0;padding:.85rem 1rem 1rem;overscroll-behavior:contain;
+        }
+        .lateral.menu-pequeno .suporte-layout{grid-template-columns:1fr;gap:.75rem}
+        .lateral.menu-pequeno .suporte-lista-col .cargos-nota{margin:0 0 .55rem}
+        .lateral.menu-pequeno .tickets-lista{max-height:24dvh;gap:.45rem}
+        .lateral.menu-pequeno .ticket-item{padding:.65rem .8rem;border-radius:12px}
+        .lateral.menu-pequeno .vazio-painel{padding:.9rem}
+        .lateral.menu-pequeno .chat-cab{padding:.75rem .85rem}
+        .lateral.menu-pequeno .chat-mensagens{max-height:32dvh;padding:.8rem;gap:.55rem}
+        .lateral.menu-pequeno .chat-form{padding:.65rem;gap:.45rem}
+        .lateral.menu-pequeno .chat-form input,
+        .lateral.menu-pequeno .chat-form button{min-height:48px}
+        .lateral.menu-pequeno .chat-acoes{padding:0 .65rem .7rem}
+        .lateral.menu-pequeno .avaliar-box{padding:1rem;margin-top:.75rem}
+        .lateral.menu-pequeno .estrelas button{width:46px;height:46px}
+        .lateral.menu-pequeno .painel-card{padding:1rem}
+        .lateral.menu-pequeno .campo{margin-bottom:.75rem}
+        .lateral.menu-pequeno .campo textarea{min-height:84px}
+      }
 
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
@@ -4570,7 +4614,7 @@
       var lateralCorpo = document.getElementById("lateral-corpo");
       var ultimoFocoLateral = null;
       var timerFecharLateral = null;
-      function abrirLateral(titulo, sub, larga) {
+      function abrirLateral(titulo, sub, larga, menuPequeno) {
         clearTimeout(timerFecharLateral);
         ultimoFocoLateral = document.activeElement;
         document.getElementById("lateral-titulo").textContent = titulo;
@@ -4578,7 +4622,9 @@
         subEl.textContent = sub || "";
         subEl.hidden = !sub;
         lateralEl.classList.toggle("larga", !!larga);
+        lateralEl.classList.toggle("menu-pequeno", !!menuPequeno);
         lateralEl.hidden = false;
+        lateralCorpo.scrollTop = 0;
         requestAnimationFrame(function () {
           lateralEl.classList.add("aberta");
           lateralFundo.classList.add("aberto");
@@ -5368,9 +5414,9 @@
             return String(b.criadoEm).localeCompare(String(a.criadoEm));
           });
           var layout = el("div", "suporte-layout");
-          var colunaLista = el("div");
+          var colunaLista = el("div", "suporte-lista-col");
           colunaLista.appendChild(el("p", "cargos-nota",
-            "Painel do suporte: escolha um atendimento do lado, converse e finalize quando resolver. O cliente avalia em seguida e a nota cai nas logs do Discord."));
+            "Painel do suporte: escolha um atendimento, converse e finalize quando resolver. O cliente avalia em seguida e a nota cai nas logs do Discord."));
           if (!tickets.length) {
             colunaLista.appendChild(el("div", "vazio-painel",
               "Nenhum ticket de suporte ainda. Quando um cliente tocar no botão Suporte, o atendimento aparece aqui."));
@@ -5413,7 +5459,7 @@
                   ? " — “" + selecionado.avaliacao.comentario + "”" : "") +
                 " · " + rotuloStatusDiscord(selecionado.avaliacao.discordStatus)));
             }
-          } else {
+          } else if (tickets.length) {
             colunaChat.appendChild(el("div", "vazio-painel",
               "Selecione um atendimento pra conversar e finalizar."));
           }
@@ -5511,7 +5557,7 @@
           podeAtenderSuporte()
             ? "Painel do suporte: converse e finalize o atendimento"
             : "Converse com o cargo de suporte",
-          podeAtenderSuporte());
+          podeAtenderSuporte(), true);
         renderizarSuporte();
       }
       document.getElementById("btn-suporte-flutuante")
