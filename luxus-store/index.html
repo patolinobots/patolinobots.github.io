@@ -2297,9 +2297,17 @@
          configurada pelo dono no painel. Sem chave salva, continua
          demonstração. A confirmação do pagamento é manual/gateway:
          este site nunca marca pedido como pago sozinho. */
+      /* Pix oficial da loja (autorizado pelo dono): cai direto
+         nessa conta. O painel do dono pode trocar a chave; se
+         remover lá, volta pra esta. */
+      var PIX_OFICIAL = {
+        chave: "empresacristian009@gmail.com",
+        nome: "CRISTIAN",
+        cidade: "SAO PAULO"
+      };
       function pixConfig() {
         var cfg = armazenamento.ler(CHAVES.pixLoja, null);
-        return (cfg && cfg.chave) ? cfg : null;
+        return (cfg && cfg.chave) ? cfg : PIX_OFICIAL;
       }
       function campoBR(id, valor) {
         var v = String(valor);
