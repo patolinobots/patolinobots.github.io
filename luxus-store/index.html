@@ -402,6 +402,8 @@
       .vazio-painel{color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:1.2rem;text-align:center}
       .msg-ok{color:#7ee2a0;font-weight:700;font-size:.92rem;margin:.6rem 0 0}
       .msg-erro{color:var(--red-2);font-weight:700;font-size:.92rem;margin:.6rem 0 0}
+      .link-esqueci{background:none;border:0;padding:.35rem 0 0;color:var(--accent-2,#c9a7ff);font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+      .link-esqueci:hover{filter:brightness(1.2)}
       .cargo.cliente{background:var(--card2);color:var(--muted)}
 
       /* ---------- cargos e usuários ---------- */
@@ -1470,6 +1472,7 @@
             <label for="entrar-senha">Senha</label>
             <input id="entrar-senha" type="password" autocomplete="current-password" placeholder="Sua senha" />
           </div>
+          <button class="link-esqueci" id="esqueci-modal" type="button">Esqueci minha senha</button>
           <p class="msg-erro" id="erro-entrar" hidden></p>
           <button class="btn btn-primario btn-largo" type="submit" style="margin-top:1rem">Entrar</button>
         </form>
@@ -1508,8 +1511,28 @@
             <input id="discord-senha" type="password" autocomplete="current-password" placeholder="Mínimo de 4 caracteres" />
             <p class="ajuda">Demonstração: aqui você entra com seu usuário do Discord + senha da loja (criada na primeira vez), pra ninguém pegar sua conta só com o usuário. O login oficial do Discord (OAuth) entra quando a loja conectar o aplicativo dela.</p>
           </div>
+          <button class="link-esqueci" id="esqueci-modal-discord" type="button">Esqueci minha senha</button>
           <p class="msg-erro" id="erro-discord-login" hidden></p>
           <button class="btn btn-discord btn-largo" type="submit" style="margin-top:1rem">Entrar com usuário do Discord</button>
+        </form>
+        <form id="form-redefinir" novalidate hidden style="margin-top:1rem">
+          <h3 style="margin:0 0 .4rem">Redefinir senha</h3>
+          <p class="ajuda" style="color:var(--faint);font-size:.87rem;margin:0 0 .8rem">Informe o e-mail ou o usuário do Discord da sua conta e crie uma senha nova. Nesta demonstração a conta fica neste aparelho, então a redefinição é feita aqui mesmo, sem e-mail.</p>
+          <div class="campo">
+            <label for="redefinir-id">E-mail ou usuário do Discord</label>
+            <input id="redefinir-id" type="text" autocomplete="username" placeholder="seu@email.com ou seuusuario" />
+          </div>
+          <div class="campo">
+            <label for="redefinir-nova">Nova senha</label>
+            <input id="redefinir-nova" type="password" autocomplete="new-password" placeholder="Mínimo de 4 caracteres" />
+          </div>
+          <div class="campo">
+            <label for="redefinir-confirma">Confirmar nova senha</label>
+            <input id="redefinir-confirma" type="password" autocomplete="new-password" placeholder="Digite a nova senha de novo" />
+          </div>
+          <p class="msg-erro" id="erro-redefinir" hidden></p>
+          <button class="btn btn-primario btn-largo" type="submit" style="margin-top:1rem">Redefinir senha e entrar</button>
+          <button class="btn btn-ghost btn-largo" id="voltar-redefinir" type="button" style="margin-top:.6rem">Voltar pro login</button>
         </form>
         <p class="nota-demo">Demonstração: a conta fica salva só neste aparelho, sem segurança real de conta.</p>
       </div>
@@ -1543,6 +1566,7 @@
             <input id="entrada-discord-senha" type="password" autocomplete="current-password" placeholder="Mínimo de 4 caracteres" />
             <p class="ajuda">Na primeira vez, você cria essa senha. Ela impede outra pessoa de entrar na sua conta só sabendo seu usuário do Discord.</p>
           </div>
+          <button class="link-esqueci" id="esqueci-entrada-discord" type="button">Esqueci minha senha</button>
           <p class="msg-erro" id="entrada-erro-discord" hidden></p>
           <button class="btn btn-discord btn-largo" type="submit">Entrar e ver a loja</button>
         </form>
@@ -1576,8 +1600,29 @@
             <label for="entrada-entrar-senha">Senha</label>
             <input id="entrada-entrar-senha" type="password" autocomplete="current-password" placeholder="Sua senha" />
           </div>
+          <button class="link-esqueci" id="esqueci-entrada" type="button">Esqueci minha senha</button>
           <p class="msg-erro" id="entrada-erro-entrar" hidden></p>
           <button class="btn btn-primario btn-largo" type="submit">Entrar e ver a loja</button>
+        </form>
+
+        <form class="entrada-form" id="entrada-form-redefinir" novalidate hidden>
+          <h2>Redefinir senha</h2>
+          <p class="ajuda" style="color:var(--faint);font-size:.87rem;margin:0 0 .8rem">Informe o e-mail ou o usuário do Discord da sua conta e crie uma senha nova. Nesta demonstração a conta fica neste aparelho, então a redefinição é feita aqui mesmo, sem e-mail.</p>
+          <div class="campo">
+            <label for="entrada-redefinir-id">E-mail ou usuário do Discord</label>
+            <input id="entrada-redefinir-id" type="text" autocomplete="username" placeholder="seu@email.com ou seuusuario" />
+          </div>
+          <div class="campo">
+            <label for="entrada-redefinir-nova">Nova senha</label>
+            <input id="entrada-redefinir-nova" type="password" autocomplete="new-password" placeholder="Mínimo de 4 caracteres" />
+          </div>
+          <div class="campo">
+            <label for="entrada-redefinir-confirma">Confirmar nova senha</label>
+            <input id="entrada-redefinir-confirma" type="password" autocomplete="new-password" placeholder="Digite a nova senha de novo" />
+          </div>
+          <p class="msg-erro" id="entrada-erro-redefinir" hidden></p>
+          <button class="btn btn-primario btn-largo" type="submit">Redefinir senha e entrar</button>
+          <button class="btn btn-ghost btn-largo" id="entrada-voltar-redefinir" type="button" style="margin-top:.6rem">Voltar</button>
         </form>
 
         <p class="entrada-nota">Demonstração: a conta fica salva só neste aparelho, sem segurança real. O login com Discord aqui usa seu usuário; o login oficial do Discord (OAuth) entra quando a loja conectar o aplicativo dela.</p>
@@ -2512,6 +2557,8 @@
         document.getElementById("aba-cadastro").setAttribute("aria-pressed", aba === "cadastro" ? "true" : "false");
         document.getElementById("form-entrar").hidden = aba !== "entrar";
         document.getElementById("form-cadastro").hidden = aba !== "cadastro";
+        var fr = document.getElementById("form-redefinir");
+        if (fr) fr.hidden = true;
         document.getElementById("auth-titulo").textContent = aba === "entrar" ? "Entrar" : "Criar conta";
       }
       function abrirAuth(aba) {
@@ -2609,6 +2656,23 @@
         salvarUsuarios(usuarios);
         return { ok: true, usuario: novo };
       }
+      function redefinirSenha(ident, nova, confirma) {
+        ident = String(ident || "").trim().replace(/^@/, "").toLowerCase();
+        nova = String(nova || "");
+        confirma = String(confirma || "");
+        if (!ident) return { ok: false, msg: "Informe o e-mail ou o usuário do Discord da sua conta." };
+        if (nova.length < 4) return { ok: false, msg: "A nova senha precisa de pelo menos 4 caracteres." };
+        if (nova !== confirma) return { ok: false, msg: "As senhas não conferem. Digite a nova senha igual nos dois campos." };
+        var usuarios = listarUsuarios();
+        var u = usuarios.filter(function (x) {
+          return x.email === ident || x.email === "discord:" + ident ||
+            String(x.discord || "").toLowerCase() === ident;
+        })[0];
+        if (!u) return { ok: false, msg: "Conta não encontrada neste aparelho. Confira o e-mail/usuário — a conta da demonstração fica salva no aparelho onde foi criada." };
+        u.senha = hashSenha(nova);
+        salvarUsuarios(usuarios);
+        return { ok: true, usuario: u };
+      }
       document.getElementById("form-cadastro").addEventListener("submit", function (e) {
         e.preventDefault();
         var erro = document.getElementById("erro-cadastro");
@@ -2645,6 +2709,35 @@
         if (!r.ok) { erro.textContent = r.msg; erro.hidden = false; return; }
         erro.hidden = true;
         depoisDeEntrar(r.usuario);
+      });
+
+      function mostrarRedefinirModal(prefill) {
+        document.getElementById("form-entrar").hidden = true;
+        document.getElementById("form-cadastro").hidden = true;
+        document.getElementById("form-discord").hidden = true;
+        document.getElementById("form-redefinir").hidden = false;
+        document.getElementById("auth-titulo").textContent = "Esqueci minha senha";
+        if (prefill) document.getElementById("redefinir-id").value = prefill;
+        document.getElementById("redefinir-id").focus();
+      }
+      document.getElementById("esqueci-modal").addEventListener("click", function () {
+        mostrarRedefinirModal(document.getElementById("entrar-email").value.trim());
+      });
+      document.getElementById("esqueci-modal-discord").addEventListener("click", function () {
+        mostrarRedefinirModal(document.getElementById("discord-usuario").value.trim());
+      });
+      document.getElementById("voltar-redefinir").addEventListener("click", function () { trocarAba("entrar"); });
+      document.getElementById("form-redefinir").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var erro = document.getElementById("erro-redefinir");
+        var r = redefinirSenha(
+          document.getElementById("redefinir-id").value,
+          document.getElementById("redefinir-nova").value,
+          document.getElementById("redefinir-confirma").value);
+        if (!r.ok) { erro.textContent = r.msg; erro.hidden = false; return; }
+        erro.hidden = true;
+        depoisDeEntrar(r.usuario);
+        mostrarToast("Senha redefinida ✓ Você já entrou na sua conta.");
       });
 
       /* ---------- cupons: resgatar no carrinho ---------- */
@@ -4577,11 +4670,12 @@
         document.body.classList.toggle("sem-entrada", !logado);
       }
       function mostrarFormEntrada(qual) {
-        ["discord", "cadastro", "entrar"].forEach(function (nome) {
+        ["discord", "cadastro", "entrar", "redefinir"].forEach(function (nome) {
           document.getElementById("entrada-form-" + nome).hidden = nome !== qual;
         });
         var foco = qual === "discord" ? "entrada-discord-usuario"
-          : qual === "cadastro" ? "entrada-cad-nome" : "entrada-entrar-email";
+          : qual === "cadastro" ? "entrada-cad-nome"
+          : qual === "redefinir" ? "entrada-redefinir-id" : "entrada-entrar-email";
         document.getElementById(foco).focus();
       }
       document.getElementById("entrada-btn-discord").addEventListener("click", function () {
@@ -4625,6 +4719,32 @@
         if (!r.ok) { erro.textContent = r.msg; erro.hidden = false; return; }
         erro.hidden = true;
         depoisDeEntrar(r.usuario);
+      });
+
+      document.getElementById("esqueci-entrada").addEventListener("click", function () {
+        var v = document.getElementById("entrada-entrar-email").value.trim();
+        mostrarFormEntrada("redefinir");
+        if (v) document.getElementById("entrada-redefinir-id").value = v;
+      });
+      document.getElementById("esqueci-entrada-discord").addEventListener("click", function () {
+        var v = document.getElementById("entrada-discord-usuario").value.trim();
+        mostrarFormEntrada("redefinir");
+        if (v) document.getElementById("entrada-redefinir-id").value = v;
+      });
+      document.getElementById("entrada-voltar-redefinir").addEventListener("click", function () {
+        mostrarFormEntrada("entrar");
+      });
+      document.getElementById("entrada-form-redefinir").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var erro = document.getElementById("entrada-erro-redefinir");
+        var r = redefinirSenha(
+          document.getElementById("entrada-redefinir-id").value,
+          document.getElementById("entrada-redefinir-nova").value,
+          document.getElementById("entrada-redefinir-confirma").value);
+        if (!r.ok) { erro.textContent = r.msg; erro.hidden = false; return; }
+        erro.hidden = true;
+        depoisDeEntrar(r.usuario);
+        mostrarToast("Senha redefinida ✓ Você já entrou na sua conta.");
       });
 
       /* ---------- painel lateral (perfil / notificações / suporte) ---------- */
