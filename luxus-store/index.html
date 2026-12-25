@@ -1463,10 +1463,10 @@
           <p>Pedido <span class="codigo" id="codigo-pedido">LX-0000</span></p>
           <p>Total a pagar no Pix: <strong id="total-pix">R$ 0,00</strong></p>
           <div class="pix-demo">
-            <span class="selo-demo">Demonstração — não pague</span>
-            <div class="qr" aria-hidden="true">QR Code Pix<br />de demonstração</div>
-            <p><strong>Este QR é só de demonstração.</strong></p>
-            <p>Não há chave Pix real aqui e nenhum pagamento é feito nesta tela. Na loja conectada, o QR e o copia-e-cola reais são gerados pelo gateway de pagamento (Mercado Pago) através do bot.</p>
+            <span class="selo-demo" id="selo-pix">Demonstração — não pague</span>
+            <div class="qr" id="qr-pix">QR Code Pix<br />de demonstração</div>
+            <p><strong id="pix-titulo">Este QR é só de demonstração.</strong></p>
+            <p id="pix-texto">Não há chave Pix real aqui e nenhum pagamento é feito nesta tela. O dono configura a chave Pix da loja no painel dele; com a chave salva, o QR e o copia-e-cola reais aparecem aqui.</p>
             <label class="sr-only" for="pix-copia-cola">Pix copia-e-cola de demonstração</label>
             <div class="copia-cola">
               <input id="pix-copia-cola" type="text" readonly value="PIX-DEMONSTRACAO-NAO-PAGAR" />
@@ -1726,7 +1726,8 @@
         ticketsSuporte: "luxus_tickets_suporte",
         posts: "luxus_posts",
         notifLidas: "luxus_notif_lidas",
-        webhookAvaliacoes: "luxus_webhook_avaliacoes"
+        webhookAvaliacoes: "luxus_webhook_avaliacoes",
+        pixLoja: "luxus_pix_loja"
       };
 
       /* ============================================================
@@ -2292,10 +2293,62 @@
         mostrarVista("carrinho");
       });
       document.getElementById("continuar-comprando").addEventListener("click", fecharGaveta);
+      /* Pix real (BR Code) gerado no aparelho a partir da chave
+         configurada pelo dono no painel. Sem chave salva, continua
+         demonstração. A confirmação do pagamento é manual/gateway:
+         este site nunca marca pedido como pago sozinho. */
+      function pixConfig() {
+        var cfg = armazenamento.ler(CHAVES.pixLoja, null);
+        return (cfg && cfg.chave) ? cfg : null;
+      }
+      function campoBR(id, valor) {
+        var v = String(valor);
+        return id + String(v.length).padStart(2, "0") + v;
+      }
+      function crc16Pix(texto) {
+        var crc = 0xFFFF;
+        for (var i = 0; i < texto.length; i++) {
+          crc ^= texto.charCodeAt(i) << 8;
+          for (var j = 0; j < 8; j++) {
+            crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+            crc &= 0xFFFF;
+          }
+        }
+        return crc.toString(16).toUpperCase().padStart(4, "0");
+      }
+      function gerarPixCopiaCola(cfg, total, txid) {
+        function limpar(t, max) {
+          return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toUpperCase().replace(/[^A-Z0-9 ]/g, "").trim().slice(0, max) || "LOJA";
+        }
+        var conta = campoBR("00", "br.gov.bcb.pix") + campoBR("01", cfg.chave.trim());
+        var payload = campoBR("00", "01") + campoBR("26", conta) +
+          campoBR("52", "0000") + campoBR("53", "986") +
+          campoBR("54", total.toFixed(2)) + campoBR("58", "BR") +
+          campoBR("59", limpar(cfg.nome, 25)) +
+          campoBR("60", limpar(cfg.cidade || "SAO PAULO", 15)) +
+          campoBR("62", campoBR("05", String(txid).replace(/[^A-Za-z0-9]/g, "").slice(0, 25) || "***")) +
+          "6304";
+        return payload + crc16Pix(payload);
+      }
+      function desenharQrPix(texto) {
+        var caixa = document.getElementById("qr-pix");
+        function montar() {
+          caixa.innerHTML = "";
+          new window.QRCode(caixa, { text: texto, width: 220, height: 220,
+            correctLevel: window.QRCode.CorrectLevel.M });
+        }
+        if (window.QRCode) { montar(); return; }
+        var scr = document.createElement("script");
+        scr.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+        scr.onload = montar;
+        scr.onerror = function () { caixa.textContent = "Use o Pix copia-e-cola aqui embaixo 👇"; };
+        document.head.appendChild(scr);
+      }
       document.getElementById("copiar-pix").addEventListener("click", function () {
         var campo = document.getElementById("pix-copia-cola");
         campo.select();
-        function avisar() { mostrarToast("Código de demonstração copiado — não é um Pix real"); }
+        function avisar() { mostrarToast(pixConfig() ? "Pix copia-e-cola copiado ✓" : "Código de demonstração copiado — não é um Pix real"); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(campo.value).then(avisar, avisar);
         } else {
@@ -2350,9 +2403,20 @@
 
         document.getElementById("codigo-pedido").textContent = codigo;
         document.getElementById("total-pix").textContent = formatarPreco(pedido.total);
-        document.getElementById("pix-copia-cola").value =
-          "PIX-DEMONSTRACAO-NAO-PAGAR-" + codigo + "-" +
-          pedido.total.toFixed(2).replace(".", ",");
+        var cfgPix = pixConfig();
+        if (cfgPix) {
+          var copiaCola = gerarPixCopiaCola(cfgPix, pedido.total, codigo);
+          document.getElementById("pix-copia-cola").value = copiaCola;
+          document.getElementById("selo-pix").textContent = "Pix real — confira o recebedor no app do banco";
+          document.getElementById("pix-titulo").textContent = "Pague com o QR ou o copia-e-cola:";
+          document.getElementById("pix-texto").textContent =
+            "Recebedor: " + (cfgPix.nome || "loja") + ". Depois de pagar, avise no ticket do Discord com o comprovante — a liberação acontece após a conferência do pagamento.";
+          desenharQrPix(copiaCola);
+        } else {
+          document.getElementById("pix-copia-cola").value =
+            "PIX-DEMONSTRACAO-NAO-PAGAR-" + codigo + "-" +
+            pedido.total.toFixed(2).replace(".", ",");
+        }
         var notaWebhook = document.getElementById("sucesso-webhook");
         var urlWebhook = armazenamento.ler(CHAVES.webhook, "");
         if (!urlWebhook) {
@@ -4627,6 +4691,43 @@
           passosGateway.appendChild(li);
         });
         cardGateway.appendChild(passosGateway);
+        var cfgPixAtual = pixConfig() || {};
+        var inPixChave = entrada("text", "campo-pix-chave", "chave Pix da loja (e-mail, telefone, aleatória…)");
+        inPixChave.value = cfgPixAtual.chave || "";
+        inPixChave.autocomplete = "off";
+        var campoPixChave = campoPainel("Chave Pix que recebe as vendas", inPixChave);
+        campoPixChave.style.marginTop = "1.1rem";
+        campoPixChave.appendChild(el("p", "ajuda",
+          "Com a chave salva, o checkout gera QR e copia-e-cola reais com o valor do pedido, e o dinheiro cai direto nessa conta. Confira a chave com cuidado: Pix errado não volta sozinho."));
+        cardGateway.appendChild(campoPixChave);
+        var inPixNome = entrada("text", "campo-pix-nome", "nome do recebedor (como aparece no banco)");
+        inPixNome.value = cfgPixAtual.nome || "";
+        cardGateway.appendChild(campoPainel("Nome do recebedor", inPixNome));
+        var inPixCidade = entrada("text", "campo-pix-cidade", "cidade do recebedor");
+        inPixCidade.value = cfgPixAtual.cidade || "";
+        cardGateway.appendChild(campoPainel("Cidade do recebedor", inPixCidade));
+        var msgPix = el("p", "msg-ok"); msgPix.hidden = true;
+        var acoesPix = el("div", "acoes");
+        acoesPix.style.display = "flex"; acoesPix.style.gap = ".5rem"; acoesPix.style.flexWrap = "wrap";
+        acoesPix.appendChild(botaoMini("Salvar Pix da loja", "", function () {
+          if (!ehDono()) return mostrarToast("Só o dono configura o Pix da loja.");
+          var chave = inPixChave.value.trim().replace(/^@/, "");
+          if (!chave) {
+            armazenamento.salvar(CHAVES.pixLoja, null);
+            msgPix.textContent = "Pix removido: o checkout volta pra demonstração.";
+            msgPix.className = "msg-ok"; msgPix.hidden = false; return;
+          }
+          armazenamento.salvar(CHAVES.pixLoja, {
+            chave: chave,
+            nome: inPixNome.value.trim() || "LUXUS STORE",
+            cidade: inPixCidade.value.trim() || "SAO PAULO"
+          });
+          registrarAcaoStaff("Configurou a chave Pix da loja");
+          msgPix.textContent = "Pix salvo ✓ O próximo checkout já gera QR e copia-e-cola reais pra essa chave.";
+          msgPix.className = "msg-ok"; msgPix.hidden = false;
+        }));
+        cardGateway.appendChild(acoesPix);
+        cardGateway.appendChild(msgPix);
         var inChaveGateway = entrada("password", "campo-chave-gateway",
           "Não cole a chave aqui — ela vai no bot/cofre");
         inChaveGateway.disabled = true;
