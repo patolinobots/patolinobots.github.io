@@ -9,6 +9,7 @@
     <title>LUXUS STORE — Roupas de Roblox</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://unpkg.com" />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
     <style>
       :root{
@@ -916,9 +917,66 @@
         html{scroll-behavior:auto}
         .gaveta,.fundo,.toast,.barra-progresso i,.lateral,.lateral-fundo{transition:none}
       }
+
+      /* ===== melhoria 2026-12-25: premium, celular, acessibilidade ===== */
+      :root{--faint:#b9b9c0;--muted:#d4d4da}
+      html,body{overflow-x:clip}
+      body{text-rendering:optimizeLegibility}
+      .hero{border-bottom:2px solid rgba(225,6,0,.45)}
+      .hero h1{text-wrap:balance}
+      .hero p.lead{font-size:1.12rem}
+      .hero-confianca{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin:1rem 0 0;padding:0;list-style:none;color:var(--muted);font-size:.93rem;font-weight:700}
+      .hero-confianca li::before{content:"✓ ";color:var(--red-2);font-weight:900}
+      .btn-primario{box-shadow:0 10px 26px rgba(225,6,0,.32)}
+      .btn:active,.btn-add:active,.chip:active{transform:translateY(1px)}
+      .catalogo-ferramentas{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;justify-content:space-between;margin-bottom:.9rem}
+      .catalogo-ferramentas .filtros{margin-bottom:0;flex:1 1 320px}
+      .ordenar{display:flex;align-items:center;gap:.5rem;font-weight:800;color:var(--muted);font-size:.93rem}
+      .ordenar select{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:.55rem .8rem;font:inherit;font-weight:700}
+      .precos-resumo{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0;padding:0;list-style:none}
+      .precos-resumo li{border:1px solid rgba(255,53,43,.4);background:rgba(225,6,0,.08);border-radius:999px;padding:.4rem .85rem;font-size:.9rem;color:var(--muted)}
+      .precos-resumo strong{color:#fff}
+      .card{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+      .card:hover{border-color:rgba(255,53,43,.55)}
+      .preco .valor{font-size:1.32rem}
+      .dica-giro{color:var(--faint);font-size:.8rem;margin:0}
+      .vistas button{min-height:44px}
+      .vazio{padding:2.8rem 1.2rem;background:radial-gradient(300px 160px at 50% 0,rgba(225,6,0,.12),transparent 70%),var(--card)}
+      .vazio .btn{margin-top:1rem}
+      .passos-checkout{display:flex;gap:.4rem;margin:0 0 1.1rem;padding:0;list-style:none;counter-reset:passo}
+      .passos-checkout li{flex:1;text-align:center;font-size:.82rem;font-weight:800;color:var(--faint);border-top:3px solid var(--line);padding-top:.5rem}
+      .passos-checkout li.ativo{color:#fff;border-top-color:var(--red-2)}
+      .juridico-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem;padding:0;list-style:none}
+      .juridico-links a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;text-decoration:none;font-weight:800;font-size:.92rem;background:var(--card)}
+      .juridico-links a:hover{border-color:var(--red-2)}
+      .juridico details:target{outline:2px solid var(--red-2);outline-offset:4px;border-radius:8px}
+      @media (max-width:640px){
+        .hero-in{padding:2rem 0 1.8rem;gap:1.2rem}
+        .hero-acoes .btn-primario{flex:1 1 100%;min-height:56px;font-size:1.05rem}
+        .hero-acoes .btn-ghost{flex:1 1 44%}
+        .hero-logo{width:min(240px,72vw)}
+        .hero-3d model-viewer{height:200px}
+        .filtros{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+        .filtros::-webkit-scrollbar{display:none}
+        .chip{flex:none}
+        .ordenar{flex:1 1 100%;justify-content:space-between}
+        .ordenar select{flex:1}
+        .grade{gap:.65rem}
+        .card-corpo{padding:.65rem .65rem .8rem}
+        .card-corpo h3{font-size:.95rem}
+        .preco .valor{font-size:1.18rem}
+        .btn-add{font-size:.95rem;padding-inline:.4rem}
+        .conta-area{max-width:100%}
+        .btn-conta,.usuario-chip{max-width:100%}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .card .foto img{animation:none !important}
+        .btn:active,.btn-add:active,.chip:active{transform:none}
+      }
     </style>
   </head>
   <body>
+    <a class="skip" href="#catalogo">Pular pro catálogo</a>
     <header class="topo">
       <div class="wrap topo-in">
         <a class="marca" href="#inicio" aria-label="LUXUS STORE — voltar ao início">
@@ -931,7 +989,7 @@
         <div class="busca">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
           <label class="sr-only" for="busca">Buscar peça pelo nome</label>
-          <input id="busca" type="search" placeholder="Buscar peça… ex.: gengar, tropa" autocomplete="off" />
+          <input id="busca" type="search" placeholder="Buscar peça… ex.: gengar, tropa" autocomplete="off" enterkeyhint="search" />
         </div>
         <div class="conta-area" id="conta-area"></div>
         <button class="btn-carrinho" id="abrir-carrinho" type="button" aria-haspopup="dialog" aria-label="Abrir carrinho">
@@ -950,12 +1008,17 @@
         <div class="wrap hero-in">
           <div>
             <h1>Roupa de Roblox<br />com <span class="vermelho">presença</span></h1>
-            <p class="lead">Camisetas, conjuntos, calças, acessórios e serviços da LUXUS STORE. Escolha a peça, veja frente e costas, monte seu carrinho e finalize pelo ticket no Discord.</p>
+            <p class="lead">Camisetas, conjuntos, calças e acessórios pra deixar seu avatar com presença. Veja frente e costas, arraste a foto pra girar a peça e feche no Pix — kit completo por <strong>R$ 6,50</strong>.</p>
             <div class="hero-acoes">
-              <a class="btn btn-primario" href="#catalogo">Ver o catálogo</a>
+              <a class="btn btn-primario" href="#catalogo">Ver o catálogo · a partir de R$ 2,00</a>
               <a class="btn btn-ghost" href="#curso">Curso: fazer roupa</a>
               <a class="btn btn-ghost" href="https://discord.gg/uXdvHQG3rG" target="_blank" rel="noopener">Entrar no Discord</a>
             </div>
+            <ul class="hero-confianca">
+              <li>Pix com valor exato</li>
+              <li>Confirmação manual da equipe</li>
+              <li>Suporte no Discord</li>
+            </ul>
             <ul class="hero-numeros" aria-label="Resumo do catálogo">
               <li><strong id="num-pecas">49</strong> itens no catálogo</li>
               <li><strong id="num-categorias">6</strong> categorias</li>
@@ -1003,15 +1066,34 @@
           <div class="bloco-cab">
             <div>
               <h2 id="titulo-catalogo">Catálogo</h2>
-              <p>Camisas (só camisa), Kit Facção, Kit Corporação, PM / Polícia, Facção e Itens 3D — cada um no seu lugar. Em <strong>PM / Polícia</strong>, desça a página: depois vem <strong>Kit Corporação</strong> e depois <strong>Itens 3D</strong>. Em <strong>Facção</strong> é a mesma coisa: Facção, Kit Facção e Itens 3D. Kit completo (blusa + calça/bermuda) R$ 6,50 — blusa R$ 3,50 + calça/bermuda R$ 3,00 · camisetas e acessórios R$ 3,50 · calça/short avulso R$ 3,00 · serviços a partir de R$ 2,00.</p>
+              <p>Escolha a categoria ou busque pelo nome. Arraste a foto pra girar só a peça — o cartão fica parado. Toque na foto pra ver frente e costas.</p>
+              <ul class="precos-resumo" aria-label="Preços da loja">
+                <li>Kit completo <strong>R$ 6,50</strong></li>
+                <li>Camisa <strong>R$ 3,50</strong></li>
+                <li>Calça/short <strong>R$ 3,00</strong></li>
+                <li>PM <strong>R$ 3,50</strong></li>
+                <li>Logo <strong>R$ 2,00</strong></li>
+                <li>Banner <strong>R$ 2,50</strong></li>
+              </ul>
             </div>
           </div>
-          <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+          <div class="catalogo-ferramentas">
+            <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+            <label class="ordenar" for="ordenar">Ordenar
+              <select id="ordenar">
+                <option value="padrao">Destaques</option>
+                <option value="menor">Menor preço</option>
+                <option value="maior">Maior preço</option>
+                <option value="nome">Nome (A–Z)</option>
+              </select>
+            </label>
+          </div>
           <p class="resultado" id="resultado" aria-live="polite"></p>
           <div id="grade"></div>
           <div class="vazio" id="vazio" hidden>
             <strong>Nenhuma peça encontrada</strong>
-            Tente outro nome ou limpe a busca para ver o catálogo inteiro.
+            Tente outro nome — ou volte pro catálogo inteiro com um toque.
+            <br /><button class="btn btn-primario" id="limpar-busca" type="button">Limpar busca e filtros</button>
           </div>
         </div>
       </section>
@@ -1318,7 +1400,7 @@
           <div class="suporte">
             <div>
               <h2 id="titulo-suporte">Precisa de suporte?</h2>
-              <p>Toque no botão <strong>Suporte</strong> aqui embaixo da tela e converse com o cargo de suporte da loja. Quando o atendimento finalizar, você avalia — e, com o webhook configurado pelo dono, a avaliação cai direto nas logs do Discord. Se preferir, o Discord da loja continua aberto.</p>
+              <p>Toque no botão <strong>Suporte</strong> aqui embaixo da tela: abre um menu pequeno pra conversar com a equipe da loja. No fim do atendimento você pode avaliar. Se preferir, o Discord da loja continua aberto.</p>
             </div>
             <div style="display:flex;gap:.6rem;flex-wrap:wrap">
               <button class="btn btn-primario" id="btn-suporte-secao" type="button">🎧 Falar com o suporte</button>
@@ -1374,27 +1456,35 @@
             <p>Roupas de Roblox: camisetas, conjuntos, calças e acessórios. Atendimento e fechamento de pedidos pelo Discord da loja.</p>
             <p><a href="https://discord.gg/uXdvHQG3rG" target="_blank" rel="noopener">discord.gg/uXdvHQG3rG</a></p>
           </div>
-          <div class="juridico" aria-label="Informações legais">
-            <details>
+          <div>
+            <ul class="juridico-links" aria-label="Informações legais">
+              <li><a href="#privacidade">Privacidade</a></li>
+              <li><a href="#termos">Termos</a></li>
+              <li><a href="#cookies">Cookies</a></li>
+              <li><a href="#reembolso">Reembolso</a></li>
+            </ul>
+          <div class="juridico" id="juridico" aria-label="Informações legais">
+            <details id="privacidade">
               <summary>Privacidade</summary>
               <div class="texto"><p>Nesta demonstração, conta, carrinho, cupons e pedidos ficam salvos só no seu aparelho (no navegador), sem servidor e sem segurança real de conta — não use uma senha importante aqui. O fechamento do pedido acontece no Discord, nas regras daquela plataforma.</p></div>
             </details>
-            <details>
+            <details id="termos">
               <summary>Termos de compra</summary>
-              <div class="texto"><p>Os preços são os exibidos no catálogo. Pagamento e entrega são combinados no ticket do Discord antes da compra. Confira as peças e o total no ticket antes de pagar.</p></div>
+              <div class="texto"><p>Os preços são os exibidos no catálogo, sem taxa escondida no site. O Pix é gerado com o valor exato do pedido e a entrega só é liberada depois que a equipe conferir o pagamento — o site nunca marca um pedido como pago sozinho. Confira as peças, o total e o recebedor no app do banco antes de pagar.</p></div>
             </details>
-            <details>
+            <details id="cookies">
               <summary>Cookies</summary>
-              <div class="texto"><p>Este site não usa cookies de rastreamento, analytics nem publicidade. Nada da sua navegação aqui é monitorado.</p></div>
+              <div class="texto"><p>Este site não usa cookies de rastreamento, analytics nem publicidade. Pra funcionar, ele guarda dados só no seu aparelho (armazenamento local do navegador): conta, carrinho e pedidos desta demonstração. Apagar os dados do navegador apaga essas informações.</p></div>
             </details>
-            <details>
+            <details id="reembolso">
               <summary>Reembolso e trocas</summary>
-              <div class="texto"><p>Problemas com a peça entregue são tratados no ticket do Discord, com troca ou reembolso avaliados caso a caso conforme o combinado na compra.</p></div>
+              <div class="texto"><p>Se a peça entregue tiver problema ou vier diferente do combinado, abra um ticket no Discord com o código do pedido e o comprovante do Pix: a equipe avalia troca ou reembolso caso a caso, conforme o que foi combinado na compra. Pagou e não recebeu? Chame no ticket antes de pagar qualquer valor novo.</p></div>
             </details>
             <details>
               <summary>Contato</summary>
               <div class="texto"><p>Suporte oficial pelo servidor da loja no Discord: <a href="https://discord.gg/uXdvHQG3rG" target="_blank" rel="noopener">discord.gg/uXdvHQG3rG</a>.</p></div>
             </details>
+          </div>
           </div>
         </div>
         <div class="demo-linha">
@@ -1441,6 +1531,11 @@
       </div>
 
       <div class="gaveta-corpo" id="vista-checkout" hidden>
+        <ol class="passos-checkout" aria-label="Etapas da compra">
+          <li>1 · Carrinho</li>
+          <li class="ativo" aria-current="step">2 · Seus dados</li>
+          <li>3 · Pix</li>
+        </ol>
         <div class="resumo">
           <h3>Resumo do pedido</h3>
           <ul id="resumo-itens"></ul>
@@ -1468,13 +1563,18 @@
             <p class="ajuda" id="ajuda-discord">É por ele que a equipe te encontra no ticket.</p>
             <p class="erro" id="erro-discord" hidden>Informe seu usuário do Discord para continuar.</p>
           </div>
-          <p class="aviso-pagamento">Ao finalizar, seu pedido nasce como <strong>⏳ Aguardando pagamento</strong> e a tela do Pix aparece. A liberação só acontece depois que o pagamento for conferido pela equipe. Sem pagar, nada é liberado.</p>
+          <p class="aviso-pagamento">Ao finalizar, seu pedido nasce como <strong>⏳ Aguardando pagamento</strong> e a tela do Pix aparece com o <strong>valor exato</strong>. Depois de pagar, envie o <strong>comprovante no ticket do Discord</strong> com o código do pedido. A liberação só acontece depois que a equipe conferir — sem pagar, nada é liberado. Problema com a peça entregue: troca ou reembolso são avaliados no ticket (veja “Reembolso” no rodapé).</p>
           <button class="btn btn-primario btn-largo" type="submit">Finalizar e gerar o Pix</button>
           <button class="btn btn-ghost btn-largo" id="voltar-carrinho" type="button" style="margin-top:.6rem">Voltar ao carrinho</button>
         </form>
       </div>
 
       <div class="gaveta-corpo" id="vista-sucesso" hidden>
+        <ol class="passos-checkout" aria-label="Etapas da compra">
+          <li>1 · Carrinho</li>
+          <li>2 · Seus dados</li>
+          <li class="ativo" aria-current="step">3 · Pix</li>
+        </ol>
         <div class="sucesso">
           <div class="check" aria-hidden="true">⏳</div>
           <h3>Aguardando pagamento</h3>
@@ -1492,7 +1592,7 @@
               <button id="copiar-pix" type="button">Copiar</button>
             </div>
           </div>
-          <p class="aviso-pagamento">A liberação só acontece depois que o pagamento for conferido pela equipe. Sem pagar, nada é liberado.</p>
+          <p class="aviso-pagamento">Pagou? Envie o <strong>comprovante no ticket do Discord</strong> com o código do pedido acima. A liberação só acontece depois que a equipe conferir o Pix — o site não confirma pagamento sozinho. Sem pagar, nada é liberado.</p>
           <p id="sucesso-webhook"></p>
           <p>Seu pedido ficou registrado como pendente. Quando o Pix cair e a equipe conferir, a entrega é liberada e registrada nas logs de venda do Discord. Dúvida? Abra um ticket no Discord da loja.</p>
           <a class="btn btn-primario btn-largo" href="https://discord.gg/uXdvHQG3rG" target="_blank" rel="noopener">Abrir o Discord da loja</a>
@@ -1870,7 +1970,7 @@
       var porId = {};
       PRODUTOS.forEach(function (p) { porId[p.id] = p; });
 
-      var estado = { categoria: "Todas", busca: "" };
+      var estado = { categoria: "Todas", busca: "", ordenacao: "padrao" };
       var carrinho = {}; /* id -> quantidade (só nesta visita) */
 
       function normalizar(texto) {
@@ -1916,15 +2016,23 @@
       var resultadoEl = document.getElementById("resultado");
       var podeHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+      function ordenarLista(lista) {
+        var copia = lista.slice();
+        if (estado.ordenacao === "menor") copia.sort(function (a, b) { return a.preco - b.preco; });
+        else if (estado.ordenacao === "maior") copia.sort(function (a, b) { return b.preco - a.preco; });
+        else if (estado.ordenacao === "nome") copia.sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
+        return copia;
+      }
+
       function produtosFiltrados() {
         var termo = normalizar(estado.busca.trim());
-        return PRODUTOS.filter(function (p) {
+        return ordenarLista(PRODUTOS.filter(function (p) {
           if (estado.categoria !== "Todas" &&
               (p.tags || [p.categoria]).indexOf(estado.categoria) === -1) return false;
           if (!termo) return true;
           return normalizar(p.nome + " " + p.categoria + " " +
             (p.tags || []).join(" ")).indexOf(termo) !== -1;
-        });
+        }));
       }
 
       function montarCard(p, indice) {
@@ -1936,6 +2044,7 @@
         var img = document.createElement("img");
         img.src = p.fotos[0].src;
         img.alt = p.nome + " — " + p.fotos[0].rotulo.toLowerCase();
+        img.width = 600; img.height = 600;
         img.loading = indice < 4 ? "eager" : "lazy";
         img.decoding = "async";
         fotoBtn.appendChild(img);
@@ -1989,6 +2098,7 @@
 
         var corpo = el("div", "card-corpo");
         corpo.appendChild(el("h3", null, p.nome));
+        corpo.appendChild(el("p", "dica-giro", "Arraste a foto: só a peça gira"));
         if (/^Conjunto\b/.test(p.nome)) {
           corpo.appendChild(el("p", "kit-nota",
             "Kit completo: blusa + calça/bermuda (R$ 3,50 + R$ 3,00)"));
@@ -1998,14 +2108,14 @@
         preco.appendChild(el("span", "valor", formatarPreco(p.preco)));
         preco.appendChild(el("span", "nota",
           (p.categoria === "Serviços" || p.categoria === "Banners" || p.categoria === "Logos")
-            ? "Feito sob encomenda pelo ticket" : "Pix com confirmação do gateway"));
+            ? "Feito sob encomenda pelo ticket" : "Pix · confirmação manual da equipe"));
         corpo.appendChild(preco);
 
         var btnAdd = el("button", "btn-add");
         btnAdd.type = "button";
         btnAdd.setAttribute("aria-label", "Adicionar " + p.nome + " ao carrinho");
         btnAdd.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="21" r="1.4" fill="currentColor" stroke="none"/></svg>';
-        btnAdd.appendChild(document.createTextNode("Adicionar"));
+        btnAdd.appendChild(document.createTextNode("Adicionar ao carrinho"));
         btnAdd.addEventListener("click", function () { adicionarAoCarrinho(p.id); });
         corpo.appendChild(btnAdd);
 
@@ -2035,9 +2145,9 @@
         if (fluxo && !buscando) {
           var totalSecoes = 0;
           fluxo.forEach(function (secao) {
-            var lista = PRODUTOS.filter(function (p) {
+            var lista = ordenarLista(PRODUTOS.filter(function (p) {
               return (p.tags || [p.categoria]).indexOf(secao.titulo) !== -1;
-            });
+            }));
             totalSecoes += lista.length;
             var bloco = el("div", "cat-secao");
             var cab = el("div", "cat-secao-cab");
@@ -2075,6 +2185,18 @@
       document.getElementById("busca").addEventListener("input", function (e) {
         estado.busca = e.target.value;
         renderizarGrade();
+      });
+      document.getElementById("ordenar").addEventListener("change", function (e) {
+        estado.ordenacao = e.target.value;
+        renderizarGrade();
+      });
+      document.getElementById("limpar-busca").addEventListener("click", function () {
+        estado.busca = "";
+        estado.categoria = "Todas";
+        document.getElementById("busca").value = "";
+        montarFiltros();
+        renderizarGrade();
+        document.getElementById("busca").focus();
       });
 
       /* ---------- carrinho ---------- */
@@ -6160,6 +6282,18 @@
         }
         document.addEventListener("pointerup", soltar, { passive: true });
         document.addEventListener("pointercancel", soltar, { passive: true });
+      })();
+    </script>
+    <script>
+      /* Link do rodapé (Privacidade/Termos/Cookies/Reembolso) abre o item certo */
+      (function () {
+        function abrirJuridico() {
+          var id = (location.hash || "").slice(1);
+          var alvo = id && document.getElementById(id);
+          if (alvo && alvo.tagName === "DETAILS") alvo.open = true;
+        }
+        window.addEventListener("hashchange", abrirJuridico);
+        abrirJuridico();
       })();
     </script>
   </body>
