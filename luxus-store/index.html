@@ -864,6 +864,31 @@
         }
       }
 
+      /* ---------- suporte: painel bonito (preto/vermelho LUXUS) ---------- */
+      .btn-suporte-flutuante{background:linear-gradient(135deg,#ff2b1f,var(--red-btn) 55%,#8f0300);border:1px solid rgba(255,255,255,.25);box-shadow:0 14px 34px rgba(225,6,0,.38),0 4px 14px rgba(0,0,0,.5)}
+      .lateral.menu-pequeno{background:linear-gradient(180deg,#17171a,var(--bg2) 180px);border-color:rgba(255,53,43,.35);box-shadow:0 24px 60px rgba(0,0,0,.65)}
+      .lateral.menu-pequeno .lateral-cab{background:linear-gradient(120deg,rgba(225,6,0,.28),rgba(225,6,0,.05) 60%,transparent);border-bottom:1px solid rgba(255,53,43,.35)}
+      .lateral.menu-pequeno .lateral-cab h2{font-family:"Oswald",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+      .chat-box{border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg,#19191d,var(--card));border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+      .chat-cab{background:rgba(255,255,255,.03)}
+      .chat-mensagens{background:radial-gradient(420px 200px at 85% -40px,rgba(225,6,0,.14),transparent 70%)}
+      .msg{box-shadow:0 3px 10px rgba(0,0,0,.28)}
+      .msg.cliente{background:linear-gradient(135deg,#ff2b1f,var(--red-btn))}
+      .msg.suporte{background:#232329;border-color:rgba(255,255,255,.1)}
+      .msg.sistema{border-color:rgba(255,53,43,.4);color:#ffb3ad;background:rgba(225,6,0,.07)}
+      .chat-form{background:rgba(0,0,0,.25)}
+      .chat-form input:focus{outline:2px solid rgba(255,53,43,.65);outline-offset:1px;border-color:transparent}
+      .chat-form button{background:linear-gradient(135deg,#ff2b1f,var(--red-btn));box-shadow:0 6px 16px rgba(225,6,0,.35)}
+      .chat-acoes{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+      .chat-acoes .btn{width:100%;justify-content:center;text-align:center}
+      .ticket-item{transition:border-color .15s ease,background .15s ease,transform .15s ease}
+      .ticket-item:hover{border-color:rgba(255,53,43,.55);transform:translateY(-1px)}
+      .ticket-item[aria-pressed="true"]{background:linear-gradient(120deg,rgba(225,6,0,.2),var(--card) 70%);border-color:var(--red-2);box-shadow:0 6px 18px rgba(225,6,0,.18)}
+      .status-ticket.aberto{box-shadow:0 0 0 3px rgba(53,199,89,.12)}
+      .vazio-painel{border:1px dashed rgba(255,53,43,.4);border-radius:14px;background:rgba(225,6,0,.05)}
+      .tickets-lista::-webkit-scrollbar,.chat-mensagens::-webkit-scrollbar{width:6px}
+      .tickets-lista::-webkit-scrollbar-thumb,.chat-mensagens::-webkit-scrollbar-thumb{background:rgba(255,53,43,.5);border-radius:99px}
+
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
         .gaveta,.fundo,.toast,.barra-progresso i,.lateral,.lateral-fundo{transition:none}
