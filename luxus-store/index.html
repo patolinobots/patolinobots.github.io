@@ -131,6 +131,21 @@
         background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
         overflow:hidden;display:flex;flex-direction:column;
       }
+      /* cada roupa em 3D: cartão inclina seguindo o dedo/mouse,
+         foto flutua na frente e um brilho atravessa o cartão */
+      .grade{perspective:900px}
+      .card{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;position:relative}
+      .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .18s ease;
+        background:radial-gradient(320px 220px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 65%)}
+      .card.girando{transition:border-color .18s ease;z-index:2}
+      .card.girando::after{opacity:1}
+      .card .foto{transform:translateZ(26px);transform-style:preserve-3d}
+      .card .foto img{transform:translateZ(34px) scale(1.04);filter:drop-shadow(0 16px 18px rgba(0,0,0,.55));animation:flutuar-roupa 3.6s ease-in-out infinite}
+      .card:nth-child(2n) .foto img{animation-delay:-1.2s}
+      .card:nth-child(3n) .foto img{animation-delay:-2.4s}
+      .card .card-corpo{transform:translateZ(18px)}
+      @keyframes flutuar-roupa{0%,100%{transform:translateZ(34px) translateY(0) scale(1.04)}50%{transform:translateZ(34px) translateY(-7px) scale(1.07)}}
+      @media (prefers-reduced-motion:reduce){.card .foto img{animation:none}}
       .foto{
         position:relative;border:0;padding:0;width:100%;aspect-ratio:1;display:block;
         background:radial-gradient(120% 120% at 50% 0%,#232327 0%,#131315 62%,#0e0e0f 100%);
@@ -6058,6 +6073,35 @@
             if (entradas.some(function (e) { return e.isIntersecting; })) { carregar(); obs.disconnect(); }
           }, { rootMargin: "200px" }).observe(caixa);
         } else { carregar(); }
+      })();
+    </script>
+    <script>
+      /* 3D em cada roupa: inclina o cartão seguindo o dedo/mouse */
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        document.addEventListener("pointermove", function (e) {
+          var card = e.target.closest ? e.target.closest(".grade .card") : null;
+          document.querySelectorAll(".grade .card.girando").forEach(function (c) {
+            if (c !== card) { c.classList.remove("girando"); c.style.transform = ""; }
+          });
+          if (!card) return;
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width;
+          var y = (e.clientY - r.top) / r.height;
+          card.classList.add("girando");
+          card.style.setProperty("--mx", (x * 100) + "%");
+          card.style.setProperty("--my", (y * 100) + "%");
+          card.style.transform = "perspective(900px) rotateY(" + ((x - .5) * 16) +
+            "deg) rotateX(" + ((.5 - y) * 14) + "deg) translateY(-4px) scale(1.02)";
+          card.style.borderColor = "rgba(255,53,43,.65)";
+          card.style.boxShadow = "0 22px 44px rgba(0,0,0,.55),0 10px 26px rgba(225,6,0,.22)";
+        }, { passive: true });
+        document.addEventListener("pointerup", function () {
+          document.querySelectorAll(".grade .card.girando").forEach(function (c) {
+            c.classList.remove("girando"); c.style.transform = "";
+            c.style.borderColor = ""; c.style.boxShadow = "";
+          });
+        }, { passive: true });
       })();
     </script>
   </body>
