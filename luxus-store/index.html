@@ -1014,12 +1014,12 @@
             <li>
               <span class="num" aria-hidden="true">2</span>
               <h3>Pague no Pix</h3>
-              <p>Finalize o pedido e pague o Pix gerado pelo gateway. O pedido fica como ⏳ Aguardando pagamento até o Pix cair de verdade.</p>
+              <p>Finalize o pedido e pague o Pix da loja (QR ou copia-e-cola com o valor exato). O pedido fica como ⏳ Aguardando pagamento até o Pix cair de verdade.</p>
             </li>
             <li>
               <span class="num" aria-hidden="true">3</span>
               <h3>Receba a peça</h3>
-              <p>A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado.</p>
+              <p>A liberação só acontece depois que o pagamento for conferido pela equipe. Sem pagar, nada é liberado.</p>
             </li>
           </ol>
         </div>
@@ -1322,11 +1322,11 @@
           </details>
           <details>
             <summary>Como pago?</summary>
-            <div class="resposta"><p>Ao finalizar, o pedido nasce como ⏳ Aguardando pagamento e você paga o Pix gerado pelo gateway de pagamento. Nunca pague para chaves ou pessoas fora do atendimento oficial da loja. Nesta demonstração, o QR e o copia-e-cola são fictícios e nenhum pagamento é feito.</p></div>
+            <div class="resposta"><p>Ao finalizar, o pedido nasce como ⏳ Aguardando pagamento e a tela mostra o QR e o copia-e-cola do Pix oficial da loja, com o valor exato. Confira o recebedor no app do banco antes de confirmar e nunca pague para chaves fora do atendimento oficial.</p></div>
           </details>
           <details>
             <summary>Como recebo a roupa?</summary>
-            <div class="resposta"><p>A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado. Depois da confirmação, a entrega é feita conforme o combinado no ticket.</p></div>
+            <div class="resposta"><p>A liberação só acontece depois que o pagamento for conferido pela equipe. Sem pagar, nada é liberado. Depois da confirmação, a entrega é feita conforme o combinado no ticket.</p></div>
           </details>
           <details>
             <summary>Posso trocar ou pedir reembolso?</summary>
@@ -1417,7 +1417,7 @@
           <span class="rotulo">Total</span>
           <span class="total" id="total-carrinho">R$ 0,00</span>
         </div>
-        <p class="pe-nota" id="nota-checkout">Ao finalizar, o pedido fica ⏳ Aguardando pagamento até o gateway confirmar o Pix.</p>
+        <p class="pe-nota" id="nota-checkout">Ao finalizar, o pedido fica ⏳ Aguardando pagamento até o Pix cair e ser conferido.</p>
         <button class="btn btn-primario btn-largo" id="ir-checkout" type="button" disabled>Finalizar pedido</button>
       </div>
 
@@ -1449,7 +1449,7 @@
             <p class="ajuda" id="ajuda-discord">É por ele que a equipe te encontra no ticket.</p>
             <p class="erro" id="erro-discord" hidden>Informe seu usuário do Discord para continuar.</p>
           </div>
-          <p class="aviso-pagamento">Ao finalizar, seu pedido nasce como <strong>⏳ Aguardando pagamento</strong> e a tela do Pix aparece. A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado.</p>
+          <p class="aviso-pagamento">Ao finalizar, seu pedido nasce como <strong>⏳ Aguardando pagamento</strong> e a tela do Pix aparece. A liberação só acontece depois que o pagamento for conferido pela equipe. Sem pagar, nada é liberado.</p>
           <button class="btn btn-primario btn-largo" type="submit">Finalizar e gerar o Pix</button>
           <button class="btn btn-ghost btn-largo" id="voltar-carrinho" type="button" style="margin-top:.6rem">Voltar ao carrinho</button>
         </form>
@@ -1473,9 +1473,9 @@
               <button id="copiar-pix" type="button">Copiar</button>
             </div>
           </div>
-          <p class="aviso-pagamento">A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado.</p>
+          <p class="aviso-pagamento">A liberação só acontece depois que o pagamento for conferido pela equipe. Sem pagar, nada é liberado.</p>
           <p id="sucesso-webhook"></p>
-          <p>Seu pedido ficou registrado como pendente. Quando o gateway confirmar o Pix de verdade, o bot libera a entrega e registra nas logs de venda do Discord. Dúvida? Abra um ticket no Discord da loja.</p>
+          <p>Seu pedido ficou registrado como pendente. Quando o Pix cair e a equipe conferir, a entrega é liberada e registrada nas logs de venda do Discord. Dúvida? Abra um ticket no Discord da loja.</p>
           <a class="btn btn-primario btn-largo" href="https://discord.gg/uXdvHQG3rG" target="_blank" rel="noopener">Abrir o Discord da loja</a>
           <button class="btn btn-ghost btn-largo" id="continuar-comprando" type="button" style="margin-top:.6rem">Continuar vendo o catálogo</button>
         </div>
@@ -2135,7 +2135,7 @@
           : manutencaoBloqueiaCompra()
             ? "🛠️ Loja em manutenção: as compras estão pausadas e o checkout está fechado por enquanto."
             : usuarioAtual()
-            ? "Ao finalizar, o pedido fica ⏳ Aguardando pagamento até o gateway confirmar o Pix. Sem pagar, nada é liberado."
+            ? "Ao finalizar, o pedido fica ⏳ Aguardando pagamento até o Pix cair e ser conferido. Sem pagar, nada é liberado."
             : "Entre na sua conta para finalizar a compra. O pedido só é liberado depois que o gateway confirmar o Pix.";
         irCheckoutBtn.disabled = n === 0;
 
@@ -2890,7 +2890,7 @@
       function enviarParaDiscord(url, pedido) {
         var embed = pedido ? {
           title: "⏳ Novo pedido aguardando pagamento — LUXUS STORE",
-          description: "A liberação só acontece depois que o pagamento for confirmado pelo gateway. Sem pagar, nada é liberado.",
+          description: "A liberação só acontece depois que o pagamento for conferido pela equipe. Sem pagar, nada é liberado.",
           color: 16105738,
           fields: [
             { name: "Status", value: "⏳ Aguardando pagamento", inline: true },
