@@ -6086,7 +6086,9 @@
         document.addEventListener("pointermove", function (e) {
           var card = e.target.closest ? e.target.closest(".grade .card") : null;
           document.querySelectorAll(".grade .card.girando").forEach(function (c) {
-            if (c !== card) { c.classList.remove("girando"); c.style.transform = ""; }
+            if (c !== card) { c.classList.remove("girando"); c.style.transform = "";
+              var im = c.querySelector(".foto img");
+              if (im) { im.style.transform = ""; im.style.animation = ""; } }
           });
           if (!card) return;
           var r = card.getBoundingClientRect();
@@ -6095,8 +6097,12 @@
           card.classList.add("girando");
           card.style.setProperty("--mx", (x * 100) + "%");
           card.style.setProperty("--my", (y * 100) + "%");
-          card.style.transform = "perspective(900px) rotateY(" + ((x - .5) * 16) +
-            "deg) rotateX(" + ((.5 - y) * 14) + "deg) translateY(-4px) scale(1.02)";
+          var imgHover = card.querySelector(".foto img");
+          if (imgHover && !card.classList.contains("mexendo")) {
+            imgHover.style.animation = "none";
+            imgHover.style.transform = "perspective(700px) rotateY(" + ((x - .5) * 34) +
+              "deg) rotateX(" + ((.5 - y) * 26) + "deg) translateZ(40px) scale(1.1)";
+          }
           card.style.borderColor = "rgba(255,53,43,.65)";
           card.style.boxShadow = "0 22px 44px rgba(0,0,0,.55),0 10px 26px rgba(225,6,0,.22)";
         }, { passive: true });
@@ -6104,6 +6110,8 @@
           document.querySelectorAll(".grade .card.girando").forEach(function (c) {
             c.classList.remove("girando"); c.style.transform = "";
             c.style.borderColor = ""; c.style.boxShadow = "";
+            var im2 = c.querySelector(".foto img");
+            if (im2 && !c.classList.contains("mexendo")) { im2.style.transform = ""; im2.style.animation = ""; }
           });
         }, { passive: true });
       })();
@@ -6131,8 +6139,7 @@
           var giroX = Math.max(-35, Math.min(35, -dy * 0.4));
           arrasto.img.style.transform = "perspective(700px) rotateY(" + giroY +
             "deg) rotateX(" + giroX + "deg) translateZ(40px) scale(1.1)";
-          arrasto.card.style.transform = "perspective(900px) rotateY(" + (giroY * 0.35) +
-            "deg) rotateX(" + (giroX * 0.35) + "deg) translateY(-4px) scale(1.02)";
+          arrasto.card.style.transform = ""; /* cartão parado: só o produto gira */
         }, { passive: true });
         function soltar() {
           if (!arrasto) return;
