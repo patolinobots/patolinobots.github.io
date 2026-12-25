@@ -146,6 +146,10 @@
       .card .card-corpo{transform:translateZ(18px)}
       @keyframes flutuar-roupa{0%,100%{transform:translateZ(34px) translateY(0) scale(1.04)}50%{transform:translateZ(34px) translateY(-7px) scale(1.07)}}
       @media (prefers-reduced-motion:reduce){.card .foto img{animation:none}}
+      .card .foto{touch-action:none;cursor:grab}
+      .card .foto:active{cursor:grabbing}
+      .card .foto img{transition:transform .3s ease}
+      .card.mexendo .foto img{transition:none;animation:none}
       .foto{
         position:relative;border:0;padding:0;width:100%;aspect-ratio:1;display:block;
         background:radial-gradient(120% 120% at 50% 0%,#232327 0%,#131315 62%,#0e0e0f 100%);
@@ -6102,6 +6106,53 @@
             c.style.borderColor = ""; c.style.boxShadow = "";
           });
         }, { passive: true });
+      })();
+    </script>
+    <script>
+      /* Mexer em cada roupa: arrastar a foto gira a peça em 3D;
+         toque rápido continua abrindo a peça normalmente. */
+      (function () {
+        var arrasto = null;
+        document.addEventListener("pointerdown", function (e) {
+          var foto = e.target.closest ? e.target.closest(".grade .card .foto") : null;
+          if (!foto) return;
+          var card = foto.closest(".card");
+          arrasto = { foto: foto, card: card, img: foto.querySelector("img"),
+            x0: e.clientX, y0: e.clientY, moveu: false };
+          card.classList.add("mexendo", "girando");
+        }, { passive: true });
+        document.addEventListener("pointermove", function (e) {
+          if (!arrasto) return;
+          var dx = e.clientX - arrasto.x0;
+          var dy = e.clientY - arrasto.y0;
+          if (Math.abs(dx) + Math.abs(dy) > 8) arrasto.moveu = true;
+          if (!arrasto.moveu || !arrasto.img) return;
+          var giroY = Math.max(-55, Math.min(55, dx * 0.55));
+          var giroX = Math.max(-35, Math.min(35, -dy * 0.4));
+          arrasto.img.style.transform = "perspective(700px) rotateY(" + giroY +
+            "deg) rotateX(" + giroX + "deg) translateZ(40px) scale(1.1)";
+          arrasto.card.style.transform = "perspective(900px) rotateY(" + (giroY * 0.35) +
+            "deg) rotateX(" + (giroX * 0.35) + "deg) translateY(-4px) scale(1.02)";
+        }, { passive: true });
+        function soltar() {
+          if (!arrasto) return;
+          var a = arrasto; arrasto = null;
+          a.card.classList.remove("mexendo", "girando");
+          a.card.style.transform = "";
+          if (a.img) a.img.style.transform = "";
+          if (a.moveu) {
+            var bloquear = function (ev) {
+              ev.preventDefault(); ev.stopPropagation();
+              document.removeEventListener("click", bloquear, true);
+            };
+            document.addEventListener("click", bloquear, true);
+            setTimeout(function () {
+              document.removeEventListener("click", bloquear, true);
+            }, 350);
+          }
+        }
+        document.addEventListener("pointerup", soltar, { passive: true });
+        document.addEventListener("pointercancel", soltar, { passive: true });
       })();
     </script>
   </body>
