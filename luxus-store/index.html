@@ -2224,7 +2224,8 @@
       }
       function descontoCarrinho() {
         if (!cupomAplicado) return 0;
-        return Math.round(subtotalCarrinho() * cupomAplicado.percentual) / 100;
+        var sub = subtotalCarrinho();
+        return Math.min(sub, Math.max(0, Math.round(sub * cupomAplicado.percentual) / 100));
       }
       function totalCarrinho() {
         return Math.max(0, subtotalCarrinho() - descontoCarrinho());
@@ -2508,6 +2509,10 @@
 
       document.getElementById("form-checkout").addEventListener("submit", function (e) {
         e.preventDefault();
+        if (!usuarioAtual() || !Object.keys(carrinho).length) {
+          mostrarToast("Entre na sua conta e coloque uma peça no carrinho para finalizar.");
+          return;
+        }
         if (usuarioBloqueadoAtual()) {
           mostrarToast("🚫 Conta bloqueada: você não consegue finalizar a compra.");
           mostrarVista("carrinho");
@@ -3058,7 +3063,7 @@
         return fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username: "LUXUS STORE", embeds: [embed] })
+          body: JSON.stringify({ username: "LUXUS STORE", embeds: [embed], allowed_mentions: { parse: [] } })
         }).then(function (r) { return r.ok; }).catch(function () { return false; });
       }
 
@@ -4639,6 +4644,11 @@
         inFoto.addEventListener("change", function () {
           var arquivo = inFoto.files && inFoto.files[0];
           if (!arquivo) return;
+          if (!/^image\//.test(arquivo.type) || arquivo.size > 8 * 1024 * 1024) {
+            mostrarToast("Use uma imagem de até 8 MB.");
+            inFoto.value = "";
+            return;
+          }
           var leitor = new FileReader();
           leitor.onload = function () {
             var imagem = new Image();
@@ -5466,7 +5476,7 @@
         return fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username: "LUXUS STORE", embeds: [embed] })
+          body: JSON.stringify({ username: "LUXUS STORE", embeds: [embed], allowed_mentions: { parse: [] } })
         }).then(function (r) {
           return gravarStatus(r.ok ? "enviada" : "falhou");
         }).catch(function () {
